@@ -1,0 +1,277 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "cline-5292"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "cline-5292",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of h.ts",
+    "detection due at step 3, observed None",
+    "lost update in h.ts"
+   ],
+   "files": {
+    "h.ts": "<<<<<<< Updated upstream\nn=1\nm=2\n=======\nn=5\nm=1\n>>>>>>> Stashed changes\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "h.ts": "n=1\nm=2\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "worktree write",
+     "content": "n=1\nm=1\n"
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "n=1\nm=2\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": true,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": 1,
+       "stash_conflict_files": [
+        "h.ts"
+       ],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "stash restoration conflict"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "cline-5292",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of h.ts",
+    "detection due at step 3, observed None",
+    "lost update in h.ts"
+   ],
+   "files": {
+    "h.ts": "n=1\nm=2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "h.ts": "n=1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "n=1\nm=1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "n=1\nm=2\n",
+     "expected_version": 2,
+     "result": "accepted"
+    }
+   ],
+   "repairs": [],
+   "integrations": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

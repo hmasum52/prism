@@ -1,0 +1,146 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-37226"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "codex-37226",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale",
+        "merge"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "svc.py": "M1\nF2\nS3\n"
+      },
+      "detected": 4,
+      "notified": [
+        "main",
+        "sub"
+      ],
+      "head": {
+        "svc.py": "M1\nF2\nS3\n"
+      },
+      "conflicts": 2,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 4,
+          "actor": "fork",
+          "path": "svc.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 2,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-37226_worktree_fork/svc.py has been edited. Here's the result of running `cat -n` on /workspace/codex-37226_worktree_fork/svc.py:\n     1\tl1\n     2\tF2\n     3\tl3\n"
+        },
+        {
+          "t": 5,
+          "actor": "sub",
+          "path": "svc.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 3,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-37226_worktree_sub/svc.py has been edited. Here's the result of running `cat -n` on /workspace/codex-37226_worktree_sub/svc.py:\n     1\tl1\n     2\tF2\n     3\tS3\n"
+        },
+        {
+          "t": 6,
+          "actor": "main",
+          "path": "svc.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-37226_worktree_main/svc.py has been edited. Here's the result of running `cat -n` on /workspace/codex-37226_worktree_main/svc.py:\n     1\tM1\n     2\tF2\n     3\tS3\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 4,
+          "actor": "fork",
+          "path": "svc.py",
+          "version": 2,
+          "sha256": "505cda0188dc90d6a602ec7812646d677d67554f8fd67b98130fc728ee6ac638",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 5,
+          "actor": "sub",
+          "path": "svc.py",
+          "version": 3,
+          "sha256": "03f1c5367849617408de7ea71894fb12cc02c29432be6d3919d0c83575c810fc",
+          "kind": "write"
+        },
+        {
+          "seq": 3,
+          "t": 6,
+          "actor": "main",
+          "path": "svc.py",
+          "version": 4,
+          "sha256": "6be22b8753a0bb3e786cda6dc875758bd814299b366e0734e34c64017a10e37a",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "sub",
+          "t": 5,
+          "path": "svc.py",
+          "resolved": true
+        },
+        {
+          "actor": "main",
+          "t": 6,
+          "path": "svc.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 8,
+      "tokens": {
+        "input": 12834,
+        "output": 520,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 12834,
+          "output": 520,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

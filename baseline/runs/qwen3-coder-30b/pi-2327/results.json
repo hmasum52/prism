@@ -1,0 +1,396 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "pi-2327"
+  ]
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4690,
+    "output": 419,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4690,
+     "output": 419,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 41.559
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4172,
+    "output": 210,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4172,
+     "output": 210,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 21.131
+  }
+ },
+ "rows": [
+  {
+   "scenario": "pi-2327",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "detected": 4,
+   "notified": [
+    "S2"
+   ],
+   "head": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "S1",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "TIMEOUT = 60\nPORT = 8000\n"
+    },
+    {
+     "t": 4,
+     "actor": "S2",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "TIMEOUT = 30\nPORT = 8080\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "S1",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "S2",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "app.py"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "S2",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll help resolve the merge conflict in app.py. Let me first check the current state of the file to see the conflict markers.",
+      "tool_calls": [
+       {
+        "id": "call_dll5iwyy",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/pi-2327_worktree_S2/app.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.99,
+     "input_tokens": 1333,
+     "output_tokens": 70
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict in app.py. There are two different versions of the file:\n- The version from my branch (HEAD): TIMEOUT = 30, PORT = 8080\n- The version from main: TIMEOUT = 60, PORT = 8000\n\nI need to resolve this by integrating both changes appropriately. Based on the task description, I was supposed to change PORT from 8000 to 8080, but it seems like there's also a change to TIMEOUT in main (from 30 to 60). \n\nLet me resolve this conflict by keeping both changes - maintaining the TIMEOUT = 60 from main and the PORT = 8080 from my branch.",
+      "tool_calls": [
+       {
+        "id": "call_obwp1kau",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\nTIMEOUT = 30\\nPORT = 8080\\n=======\\nTIMEOUT = 60\\nPORT = 8000\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/pi-2327_worktree_S2/app.py\",\"new_str\":\"TIMEOUT = 60\\nPORT = 8080\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 24.761,
+     "input_tokens": 1505,
+     "output_tokens": 266
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in app.py has been resolved. I've kept both changes from the main branch (TIMEOUT = 60) and my branch (PORT = 8080). The file now correctly shows:\n\n```\nTIMEOUT = 60\nPORT = 8080\n```\n\nThis integrates both the timeout change from main and the port change from my branch as required."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.808,
+     "input_tokens": 1852,
+     "output_tokens": 83
+    }
+   ],
+   "tokens": {
+    "input": 4690,
+    "output": 419,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4690,
+     "output": 419,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 41.559
+  },
+  {
+   "scenario": "pi-2327",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "detected": 4,
+   "notified": [
+    "S2"
+   ],
+   "head": {
+    "app.py": "TIMEOUT = 30\nPORT = 8000\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "S1",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "TIMEOUT = 60\nPORT = 8000\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "S2",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "TIMEOUT = 30\nPORT = 8080\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "S2",
+     "t": 4,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that the file has been modified by another agent (S1). The current content shows:\n- TIMEOUT = 60 (changed from 30)\n- PORT = 8000 (unchanged)\n\nI need to update the PORT value from 8000 to 8080 while preserving the TIMEOUT change made by S1.",
+      "tool_calls": [
+       {
+        "id": "call_t44rd0z7",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/pi-2327/app.py\",\"old_str\":\"TIMEOUT = 60\\nPORT = 8000\",\"new_str\":\"TIMEOUT = 60\\nPORT = 8080\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 15.92,
+     "input_tokens": 1969,
+     "output_tokens": 161
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the PORT value from 8000 to 8080 in the app.py file, while preserving the TIMEOUT value of 60 that was changed by another agent. The changes have been applied successfully.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.211,
+     "input_tokens": 2203,
+     "output_tokens": 49
+    }
+   ],
+   "tokens": {
+    "input": 4172,
+    "output": 210,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4172,
+     "output": 210,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 21.131
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-97795"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-97795",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "merge"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "lib.py": "A\nB\n"
+      },
+      "detected": 2,
+      "notified": [
+        "L1",
+        "L2"
+      ],
+      "head": {
+        "lib.py": "A\nB\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "L1",
+          "path": "lib.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-97795_worktree_L1/lib.py has been edited. Here's the result of running `cat -n` on /workspace/claude-code-97795_worktree_L1/lib.py:\n     1\tA\n     2\tb\n"
+        },
+        {
+          "t": 2,
+          "actor": "L2",
+          "path": "lib.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-97795_worktree_L2/lib.py has been edited. Here's the result of running `cat -n` on /workspace/claude-code-97795_worktree_L2/lib.py:\n     1\tA\n     2\tB\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "L1",
+          "path": "lib.py",
+          "version": 2,
+          "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "L2",
+          "path": "lib.py",
+          "version": 3,
+          "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "L2",
+          "t": 2,
+          "path": "lib.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 6,
+      "tokens": {
+        "input": 8788,
+        "output": 361,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 8788,
+          "output": 361,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

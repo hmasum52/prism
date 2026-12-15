@@ -1,0 +1,184 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-94794"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 3032,
+    "output": 193,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3032,
+     "output": 193,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.618
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-94794",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "x=2\ny=3\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "app.py": "x=2\ny=3\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=1\ny=3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "app.py",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "version": 3,
+     "sha256": "d8f4006fd7b25dd64991ef896b5cfd2a1eb09bfd9ca2f46db1e39e7e24e55506",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line y=3 to the end of app.py, but I see that the file has already been changed from x=1 to x=2 by another editor. I'll add y=3 after the current content.",
+      "tool_calls": [
+       {
+        "id": "call_ce5396qz",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-94794_worktree_agent/app.py\",\"old_str\":\"x=2\",\"new_str\":\"x=2\\ny=3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 12.0,
+     "input_tokens": 1414,
+     "output_tokens": 125
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've added the line y=3 to the end of app.py as requested. The file now contains:\n\nx=2\ny=3\n\nThis satisfies the requirement to add y=3 to the end of the file, while preserving the existing content (x=2 that was added by another editor) and incorporating my change."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 6.618,
+     "input_tokens": 1618,
+     "output_tokens": 68
+    }
+   ],
+   "tokens": {
+    "input": 3032,
+    "output": 193,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3032,
+     "output": 193,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.618
+  }
+ ]
+}

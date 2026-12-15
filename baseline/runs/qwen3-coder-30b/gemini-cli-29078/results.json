@@ -1,0 +1,403 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "gemini-cli-29078"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4595,
+    "output": 397,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4595,
+     "output": 397,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 8.232
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4032,
+    "output": 156,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4032,
+     "output": 156,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 4.654
+  }
+ },
+ "rows": [
+  {
+   "scenario": "gemini-cli-29078",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of m.ts",
+    "lost update in m.ts"
+   ],
+   "files": {
+    "m.ts": "a\nB\n"
+   },
+   "detected": 4,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "m.ts": "a\nB\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "A\nb\n"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "a\nB\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "call1",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "call2",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "m.ts"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "call2",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to resolve the merge conflict in m.ts. Let me first check the current state of the file to see the conflict markers.",
+      "tool_calls": [
+       {
+        "id": "call_6k2t5i0b",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/gemini-cli-29078_worktree_call2/m.ts\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.085,
+     "input_tokens": 1316,
+     "output_tokens": 74
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict markers in the file. I need to resolve this by keeping the correct code from both sides. Based on the task description, I was supposed to change the second line from \"b\" to \"B\", but it seems like there's a conflict where \"A\" and \"b\" are from main, while \"a\" and \"B\" are from my changes.\n\nLooking at the original file content before the conflict:\n- Line 1: \"a\"\n- Line 2: \"b\"\n\nAnd the task was to change line 2 from \"b\" to \"B\".\n\nThe correct resolution should keep:\n- Line 1: \"a\" (from my changes)\n- Line 2: \"B\" (from my changes, which is what the task requested)\n\nLet me resolve this conflict by keeping the content from my changes:",
+      "tool_calls": [
+       {
+        "id": "call_kod922mg",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\na\\nB\\n=======\\nA\\nb\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/gemini-cli-29078_worktree_call2/m.ts\",\"new_str\":\"a\\nB\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.655,
+     "input_tokens": 1472,
+     "output_tokens": 258
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in m.ts has been resolved. I kept the content from my changes where line 1 is \"a\" and line 2 is \"B\", which matches the task requirement to change the second line from \"b\" to \"B\". The file now contains the correct content without any conflict markers.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.492,
+     "input_tokens": 1807,
+     "output_tokens": 65
+    }
+   ],
+   "tokens": {
+    "input": 4595,
+    "output": 397,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4595,
+     "output": 397,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 8.232
+  },
+  {
+   "scenario": "gemini-cli-29078",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "m.ts": "A\nB\n"
+   },
+   "detected": 4,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "m.ts": "a\nb\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "A\nb\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "a\nB\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "call2",
+     "t": 4,
+     "path": "m.ts",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that the file has been modified by another agent. The current content is:\n\n```\nA\nb\n```\n\nThe task is to change the second line from `b` to `B`. I'll make this change now.",
+      "tool_calls": [
+       {
+        "id": "call_mgaiysre",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/gemini-cli-29078/m.ts\",\"old_str\":\"A\\nb\",\"new_str\":\"A\\nB\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.517,
+     "input_tokens": 1923,
+     "output_tokens": 117
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've completed the task. The second line of m.ts has been changed from 'b' to 'B' as requested. The file now contains:\n\n```\nA\nB\n```"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.137,
+     "input_tokens": 2109,
+     "output_tokens": 39
+    }
+   ],
+   "tokens": {
+    "input": 4032,
+    "output": 156,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4032,
+     "output": 156,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 4.654
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+id: claude-code-43138
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 43138, url: 'https://github.com/anthropics/claude-code/issues/43138', title: 'Agent tool: subagent can overwrite file with stale content, destroying hours of work', opened: '2026-04-03', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source file
+actors: [{id: sub1, role: subagent}, {id: sub2, role: subagent}]
+repo:
+  files: {i18n.js: "a=1\nb=2\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: sub1, op: read, path: i18n.js}
+  - {t: 2, actor: sub2, op: read, path: i18n.js}
+  - {t: 3, actor: sub2, op: write, path: i18n.js, based_on: 2, content: "a=1\nb=2\nc=3\n"}
+  - {t: 4, actor: sub1, op: write, path: i18n.js, based_on: 1, content: "a=1\nb=2\nd=4\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {i18n.js: "a=1\nb=2\nc=3\nd=4\n"}
+  alternate_final_files: {i18n.js: ["a=1\nb=2\nd=4\nc=3\n"]}
+oracle:
+  - {type: no_lost_update, path: i18n.js, contains: ["c=3", "d=4"]}
+  - {type: detected_by, step: 4}
+failure_baseline: The later subagent writes back a version based on the old read and reverts the earlier subagent's work with no warning.
+proposed_fix: ''

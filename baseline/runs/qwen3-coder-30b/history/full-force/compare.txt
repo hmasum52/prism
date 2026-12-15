@@ -1,0 +1,150 @@
+
+claude-code-104352  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     PASS        3  A                          3     4853  10.273
+  storm    PASS        3  A                          3     6681   7.707
+  prism    PASS        2  A                          2     3320   23.51
+
+claude-code-43138  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     PASS        4  sub1                       3     4963   8.488
+  storm    PASS        4  sub1                       3     6804   6.621
+  prism    PASS        3  sub1                       2     3471   25.79
+
+claude-code-79354  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  bg                         3     4711   7.424
+  storm    FAIL        4  bg                         3     6300    6.02
+  prism    FAIL        3  bg                         2     3135  15.121
+
+claude-code-90943  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   1.011
+  storm    FAIL     None  -                          0        0   0.457
+  prism    FAIL     None  -                          0        0   0.631
+
+claude-code-94794  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.872
+  storm    FAIL     None  -                          0        0   0.249
+  prism    PASS        2  agent                      2     3225  19.028
+
+claude-code-97795  (merge)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  L1                         3     4662   9.064
+  storm    FAIL     None  -                          0        0   0.216
+  prism    PASS        2  L1,L2                      2     2958  18.868
+
+cline-5292  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.721
+  storm    FAIL     None  -                          0        0   0.273
+  prism    PASS        2  agent                      2     3143  17.078
+
+cline-7166  (delayed)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.538
+  storm    FAIL     None  -                          0        0   0.214
+  prism    FAIL     None  -                          0        0   0.407
+
+codex-13554  (merge, delayed)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  B                          3     4689   8.429
+  storm    FAIL     None  -                          0        0   0.317
+  prism    FAIL        2  A,B                        2     3173  25.135
+
+codex-36719  (delayed)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        5  B                          3     4773  12.803
+  storm    FAIL     None  -                          0        0   0.348
+  prism    PASS        2  A,B                        0        0   0.879
+
+codex-37226  (stale, merge)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        5  sub                        3     4975    9.08
+  storm    PASS        5  main,sub                   5    10929  12.637
+  prism    PASS        4  main,sub                   4     6678  39.955
+
+codex-38541  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.788
+  storm    FAIL     None  -                          0        0   0.289
+  prism    FAIL     None  -                          0        0   0.547
+
+codex-55884  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.506
+  storm    FAIL     None  -                          0        0   0.234
+  prism    FAIL        2  host                       3     5133  28.692
+
+codex-5807  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.748
+  storm    FAIL     None  -                          0        0   0.209
+  prism    PASS        2  agent                      3     4970  26.633
+
+gemini-cli-22945  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  B                          3     4974     9.4
+  storm    PASS        4  B                          2     4222   4.755
+  prism    PASS        3  B                          2     3268  21.156
+
+gemini-cli-26643  (delayed)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0    0.55
+  storm    FAIL     None  -                          0        0   0.223
+  prism    FAIL     None  -                          0        0   0.412
+
+gemini-cli-29078  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  call2                      3     4992   9.498
+  storm    PASS        4  call2                      2     4188   4.921
+  prism    PASS        3  call2                      2     3232   18.92
+
+opencode-30765  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0    0.71
+  storm    FAIL     None  -                          0        0   0.202
+  prism    PASS        2  agent                      2     3174  16.901
+
+opencode-31248  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.989
+  storm    FAIL     None  -                          0        0   0.315
+  prism    PASS        5  agent                      8    22628  88.341
+
+opencode-31776  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.803
+  storm    FAIL     None  -                          0        0   0.205
+  prism    PASS        3  agent                      3     5002  28.825
+
+opencode-54026  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL     None  -                          0        0   0.977
+  storm    FAIL     None  -                          0        0   0.268
+  prism    FAIL     None  -                          0        0   0.903
+
+opencode-60509  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        3  edit_call                  3     4787   8.764
+  storm    FAIL        3  edit_call                  3     6556   8.128
+  prism    FAIL        2  edit_call                  3     5026  30.064
+
+pi-2327  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     FAIL        4  call2                      3     4703   7.607
+  storm    PASS        4  call2                      3     6632   7.643
+  prism    PASS        3  call2                      2     3196  19.493
+
+pi-9389  (stale)
+  approach oracle detect  notified           llm calls   tokens  wall s
+  caid     PASS        4  call2                      3     4817   8.776
+  storm    FAIL     None  -                          0        0   0.212
+  prism    PASS        3  call2                      3     4857  23.753
+
+Summary over the 24 scenarios that every approach ran
+  approach  passed   tokens llm calls  wall s
+  caid       3/24     57899        36  118.82
+  storm      6/24     52312        24   62.66
+  prism     15/24     89589        49  491.04

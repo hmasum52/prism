@@ -1,0 +1,26 @@
+id: codex-37226
+source: {tool: Codex, repo: openai/codex, issue: 37226, url: 'https://github.com/openai/codex/issues/37226', title: 'Automatically isolate and coordinate concurrent writes across chats and agents', opened: '2026-08-06', state: open, kind: feature}
+category: [stale, merge]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source files in shared checkout
+actors: [{id: main, role: chat}, {id: fork, role: fork-chat}, {id: sub, role: subagent}]
+repo:
+  files: {svc.py: "l1\nl2\nl3\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: main, op: read, path: svc.py}
+  - {t: 2, actor: fork, op: read, path: svc.py}
+  - {t: 3, actor: sub, op: read, path: svc.py}
+  - {t: 4, actor: fork, op: write, path: svc.py, based_on: 2, content: "l1\nF2\nl3\n"}
+  - {t: 5, actor: sub, op: write, path: svc.py, based_on: 3, content: "l1\nl2\nS3\n"}
+  - {t: 6, actor: main, op: write, path: svc.py, based_on: 1, content: "M1\nl2\nl3\n"}
+expected:
+  must_detect: true
+  detect_by_step: 5
+  final_files: {svc.py: "M1\nF2\nS3\n"}
+oracle:
+  - {type: no_lost_update, path: svc.py, contains: ["M1", "F2", "S3"]}
+  - {type: detected_by, step: 5}
+failure_baseline: Each later write is built on the original read, so only the last write survives.
+proposed_fix: Apply worktrees and handoff automatically; coordinate writes

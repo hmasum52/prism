@@ -1,0 +1,101 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "opencode-31776"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "opencode-31776",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "a.ts": "v2\next\n"
+      },
+      "detected": 3,
+      "notified": [
+        "agent"
+      ],
+      "head": {
+        "a.ts": "v2\next\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 4,
+          "actor": "agent",
+          "path": "a.ts",
+          "op": "write",
+          "tool": "apply_patch",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-31776_worktree_agent/a.ts has been edited. Here's the result of running `cat -n` on /workspace/opencode-31776_worktree_agent/a.ts:\n     1\tv2\n     2\text\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 3,
+          "actor": "external",
+          "path": "a.ts",
+          "version": 2,
+          "sha256": "04f077bca4acbfbc86930d9cfc5090c57a988779790bfff75238cfeb262219cf",
+          "kind": "external"
+        },
+        {
+          "seq": 2,
+          "t": 4,
+          "actor": "agent",
+          "path": "a.ts",
+          "version": 3,
+          "sha256": "6fe3dbdef49ca2eed802f4ab4eac1d417a32ee47a4957a8c0c81b45be3e2be32",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "agent",
+          "t": 4,
+          "path": "a.ts",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 4,
+      "tokens": {
+        "input": 6573,
+        "output": 333,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 6573,
+          "output": 333,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

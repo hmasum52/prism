@@ -1,0 +1,364 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "codex-13554"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/1",
+   "stale": "0/0",
+   "merge": "0/1",
+   "criteria": {
+    "false_conflicts": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4341,
+    "output": 348,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4341,
+     "output": 348,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.207
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/1",
+   "stale": "0/0",
+   "merge": "0/1",
+   "criteria": {
+    "false_conflicts": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "codex-13554",
+   "baseline": "caid",
+   "category": [
+    "merge",
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "false_conflicts": false,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of util.py",
+    "1 conflicts"
+   ],
+   "files": {
+    "util.py": "def base():\n    pass\n\ndef fb():\n    return 2\n\ndef fa():\n    return 1\n"
+   },
+   "detected": 4,
+   "notified": [
+    "B"
+   ],
+   "head": {
+    "util.py": "def base():\n    pass\n\ndef fb():\n    return 2\n\ndef fa():\n    return 1\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "worktree write",
+     "content": "def base():\n    pass\n\ndef fa():\n    return 1\n"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "worktree write",
+     "content": "def base():\n    pass\n\ndef fb():\n    return 2\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "A",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "B",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "util.py"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "B",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll help you resolve the merge conflicts in util.py. Let me first check the content of the conflicted file to understand what needs to be merged.",
+      "tool_calls": [
+       {
+        "id": "call_ckqwb5vl",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/codex-13554_worktree_B/util.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.907,
+     "input_tokens": 1227,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict in util.py. The file has a merge conflict where:\n\n- My version (HEAD) has a function `fb()` that returns 2\n- The main branch has a function `fa()` that returns 1\n\nSince both functions are needed and there's no reason to remove either one, I'll keep both functions in the file.",
+      "tool_calls": [
+       {
+        "id": "call_bqsdhrim",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"def base():\\n    pass\\n\\n\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\ndef fb():\\n    return 2\\n=======\\ndef fa():\\n    return 1\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/codex-13554_worktree_B/util.py\",\"new_str\":\"def base():\\n    pass\\n\\ndef fb():\\n    return 2\\n\\ndef fa():\\n    return 1\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.479,
+     "input_tokens": 1408,
+     "output_tokens": 187
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in util.py has been resolved. I've kept both functions as they were needed:\n\n1. The `base()` function that was already there\n2. My `fb()` function that returns 2 (added as part of the task)\n3. The `fa()` function from the main branch that returns 1\n\nAll three functions are now present in the file, resolving the merge conflict properly.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.821,
+     "input_tokens": 1706,
+     "output_tokens": 85
+    }
+   ],
+   "tokens": {
+    "input": 4341,
+    "output": 348,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4341,
+     "output": 348,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.207
+  },
+  {
+   "scenario": "codex-13554",
+   "baseline": "storm",
+   "category": [
+    "merge",
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "false_conflicts": true,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of util.py",
+    "lost update in util.py"
+   ],
+   "files": {
+    "util.py": "def base():\n    pass\n\ndef fb():\n    return 2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "util.py": "def base():\n    pass\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "def base():\n    pass\n\ndef fa():\n    return 1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "def base():\n    pass\n\ndef fb():\n    return 2\n",
+     "expected_version": 2,
+     "result": "accepted"
+    }
+   ],
+   "repairs": [],
+   "integrations": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

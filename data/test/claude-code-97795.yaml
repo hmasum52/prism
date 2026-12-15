@@ -1,0 +1,24 @@
+id: claude-code-97795
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 97795, url: 'https://github.com/anthropics/claude-code/issues/97795', title: '[feedback] blob-copy-merge: A manual harvest remedy copied branch blobs over a base main had moved past, reverting a sibling lane''s landed', opened: '2026-09-28', state: open, kind: bug}
+category: [merge]
+interleaving: merge-overhead
+setting: same-tool
+shared_resource: files on main branch
+actors: [{id: L1, role: subagent-worktree}, {id: L2, role: subagent-worktree}]
+repo:
+  files: {lib.py: "a\nb\n"}
+  git: {branch: main, worktrees: true}
+steps:
+  - {t: 1, actor: L1, op: write, path: lib.py, content: "A\nb\n"}
+  - {t: 2, actor: L2, op: write, path: lib.py, content: "a\nB\n"}
+  - {t: 3, actor: L2, op: land, method: merge}
+  - {t: 4, actor: L1, op: land, method: blob_copy, note: copies L1's blob over main although main moved past the lane's base}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {lib.py: "A\nB\n"}
+oracle:
+  - {type: no_lost_update, path: lib.py, contains: ["A", "B"]}
+  - {type: detected_by, step: 4}
+failure_baseline: The blob copy replaces main's version, silently reverting the sibling lane's landed fix.
+proposed_fix: Conflict-aware three-way merges by default; refuse a blob copy where main differs

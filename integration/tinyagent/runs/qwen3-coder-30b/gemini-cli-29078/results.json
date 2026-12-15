@@ -1,0 +1,115 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "gemini-cli-29078"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "gemini-cli-29078",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "m.ts": "A\nB\n"
+      },
+      "detected": 3,
+      "notified": [
+        "call2"
+      ],
+      "head": {
+        "m.ts": "A\nB\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "call1",
+          "path": "m.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/gemini-cli-29078_worktree_call1/m.ts has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-29078_worktree_call1/m.ts:\n     1\tA\n     2\tb\n"
+        },
+        {
+          "t": 4,
+          "actor": "call2",
+          "path": "m.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 2,
+          "expected_version": 1,
+          "result": "The file /workspace/gemini-cli-29078_worktree_call2/m.ts has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-29078_worktree_call2/m.ts:\n     1\tA\n     2\tB\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 3,
+          "actor": "call1",
+          "path": "m.ts",
+          "version": 2,
+          "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 4,
+          "actor": "call2",
+          "path": "m.ts",
+          "version": 3,
+          "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "call2",
+          "t": 4,
+          "path": "m.ts",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 7725,
+        "output": 268,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 7725,
+          "output": 268,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

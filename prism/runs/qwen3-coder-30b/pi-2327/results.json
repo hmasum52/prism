@@ -1,0 +1,195 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "pi-2327"
+  ]
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 3179,
+    "output": 219,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3179,
+     "output": 219,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 22.146
+  }
+ },
+ "rows": [
+  {
+   "scenario": "pi-2327",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "detected": 3,
+   "notified": [
+    "S2"
+   ],
+   "head": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "S1",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "TIMEOUT = 60\nPORT = 8000\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "S2",
+     "path": "app.py",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "TIMEOUT = 30\nPORT = 8080\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "S1",
+     "path": "app.py",
+     "version": 2,
+     "sha256": "2598e440c1269d58ac6126b89605ec9b152dcfbb2b113313b41e1a29772fd20f",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "S2",
+     "path": "app.py",
+     "version": 3,
+     "sha256": "2f8bffb748e7d34718d5674a32b94d96ab5f8630d7acc04ea498c39eb714119d",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "S2",
+     "t": 4,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to update the PORT value from 8000 to 8080 in the app.py file. Since the file has already been modified by another engineer (changing TIMEOUT from 30 to 60), I'll need to make sure my change is applied on top of that existing change.\n\nLet me update the PORT value:",
+      "tool_calls": [
+       {
+        "id": "call_5e683fpb",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/pi-2327_worktree_S2/app.py\",\"old_str\":\"TIMEOUT = 60\\nPORT = 8000\",\"new_str\":\"TIMEOUT = 60\\nPORT = 8080\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 15.953,
+     "input_tokens": 1468,
+     "output_tokens": 162
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the PORT value from 8000 to 8080 in the app.py file, while preserving the existing TIMEOUT value of 60 that was changed by another engineer. The change has been applied correctly on top of the current file state.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 6.193,
+     "input_tokens": 1711,
+     "output_tokens": 57
+    }
+   ],
+   "tokens": {
+    "input": 3179,
+    "output": 219,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3179,
+     "output": 219,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 22.146
+  }
+ ]
+}

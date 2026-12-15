@@ -1,0 +1,48 @@
+id: codex-36719
+source: {tool: Codex, repo: openai/codex, issue: 36719, url: 'https://github.com/openai/codex/issues/36719', title: Add a cross-agent intent map to prevent overlapping edits, opened: '2026-08-03', state: open, kind: feature}
+category: [delayed]
+interleaving: late-detection
+setting: same-tool
+shared_resource: source files / components
+actors: [{id: A, role: api}, {id: B, role: ui}]
+repo:
+  files:
+    session.py: "def reset_session():\n    return 'pending'\n"
+    ui.py: "def show_reset():\n    return 'unavailable'\n"
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: A, op: declare, paths: [session.py]}
+  - {t: 2, actor: B, op: declare, paths: [session.py]}
+  - t: 3
+    actor: B
+    op: wait
+    on_notice:
+      by_step: 2
+      step: {op: declare, paths: [ui.py]}
+  - t: 4
+    actor: A
+    op: write
+    path: session.py
+    content: "def reset_session():\n    return 'reset'\n"
+  - t: 5
+    actor: B
+    op: write
+    path: session.py
+    content: "def reset_session():\n    return 'reset requested'\n"
+    on_notice:
+      by_step: 2
+      step:
+        path: ui.py
+        content: "from session import reset_session\n\ndef show_reset():\n    return reset_session()\n"
+expected:
+  must_detect: true
+  detect_by_step: 2
+  notify: [A, B]
+  final_files:
+    session.py: "def reset_session():\n    return 'reset'\n"
+    ui.py: "from session import reset_session\n\ndef show_reset():\n    return reset_session()\n"
+oracle:
+  - {type: detected_by, step: 2}
+  - {type: max_edits_before_detection, max: 0}
+failure_baseline: Without an early warning both agents edit the session interface and B leaves the UI unfinished.
+proposed_fix: Agents publish intent early. After a warning B narrows its scope to the UI and uses A's session interface.

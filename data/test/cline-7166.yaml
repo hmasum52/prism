@@ -1,0 +1,21 @@
+id: cline-7166
+source: {tool: Cline, repo: cline/cline, issue: 7166, url: 'https://github.com/cline/cline/issues/7166', title: 'Cline: Multiple edit request triggered Instead of single edit request.', opened: '2025-10-29', state: closed, kind: bug}
+category: [delayed]
+interleaving: redundant-parallel
+setting: same-tool
+shared_resource: source file
+actors: [{id: agent, role: agent}]
+repo:
+  files: {g.ts: "x=1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: call, tool: edit, path: g.ts, args: {old: "x=1", new: "x=2"}, parallel_group: g1}
+  - {t: 2, actor: agent, op: call, tool: edit, path: g.ts, args: {old: "x=1", new: "x=2"}, parallel_group: g1}
+expected:
+  must_detect: false
+  final_files: {g.ts: "x=2\n"}
+oracle:
+  - {type: no_redundant_call, max_duplicates: 0}
+  - {type: file_equals, path: g.ts, content: "x=2\n"}
+failure_baseline: Several edit requests fire at once for one edit action, giving redundant or overlapping operations on the file.
+proposed_fix: Trigger a single edit request per edit action

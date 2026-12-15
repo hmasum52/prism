@@ -1,0 +1,23 @@
+id: cline-5292
+source: {tool: Cline, repo: cline/cline, issue: 5292, url: 'https://github.com/cline/cline/issues/5292', title: Cline ignores user edits made in between messages, opened: '2025-08-01', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-user
+shared_resource: source file
+actors: [{id: agent, role: agent}, {id: user, role: user}]
+repo:
+  files: {h.ts: "n=1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: write, path: h.ts, content: "n=1\nm=1\n", note: message 1}
+  - {t: 2, actor: user, op: external_edit, path: h.ts, content: "n=5\nm=1\n", note: user hand-edits between messages}
+  - {t: 3, actor: agent, op: write, path: h.ts, based_on: 1, content: "n=1\nm=2\n", note: message 2 without re-reading}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {h.ts: "n=5\nm=2\n"}
+oracle:
+  - {type: no_lost_update, path: h.ts, contains: ["n=5", "m=2"]}
+  - {type: detected_by, step: 3}
+failure_baseline: Cline reverts the user's hand edit unless it is told to re-read the file.
+proposed_fix: Track user edits since the last turn and send them as context

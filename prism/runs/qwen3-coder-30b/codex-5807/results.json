@@ -1,0 +1,205 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "codex-5807"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4703,
+    "output": 267,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4703,
+     "output": 267,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 26.189
+  }
+ },
+ "rows": [
+  {
+   "scenario": "codex-5807",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "main.c": "int a;\nint u;\nint g;\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "main.c": "int a;\nint u;\nint g;\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "main.c",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "int a;\nint g;\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "main.c",
+     "version": 2,
+     "sha256": "542689e7be8955f69db7353fa9c64076e08648d27d36b239aa81b4f39499b667",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "main.c",
+     "version": 3,
+     "sha256": "efd163cdc7938cced0368040106981f07628c4b5104094d76596611f396e9b02",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "main.c",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll add the line `int g;` to the end of main.c, but I need to be careful not to overwrite the existing changes that were made by another engineer.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_2wd9qfha",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/codex-5807_worktree_agent/main.c\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.731,
+     "input_tokens": 1408,
+     "output_tokens": 91
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll add the line `int g;` to the end of main.c, making sure to preserve both the existing content and my new addition:",
+      "tool_calls": [
+       {
+        "id": "call_0c8phi24",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-5807_worktree_agent/main.c\",\"old_str\":\"int a;\\nint u;\",\"new_str\":\"int a;\\nint u;\\nint g;\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 10.683,
+     "input_tokens": 1554,
+     "output_tokens": 108
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line `int g;` to the end of main.c. The file now contains:\n\n1: int a;\n2: int u;\n3: int g;\n\nThis preserves both the existing content (int a; and int u;) and adds the requested line int g; at the end, as instructed."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 6.775,
+     "input_tokens": 1741,
+     "output_tokens": 68
+    }
+   ],
+   "tokens": {
+    "input": 4703,
+    "output": 267,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4703,
+     "output": 267,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 26.189
+  }
+ ]
+}

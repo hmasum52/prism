@@ -1,0 +1,24 @@
+id: opencode-31776
+source: {tool: OpenCode, repo: anomalyco/opencode, issue: 31776, url: 'https://github.com/anomalyco/opencode/issues/31776', title: '[BUG] V1 apply_patch silently overwrites external file changes (missing stale-content check)', opened: '2026-06-10', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-external
+shared_resource: source file
+actors: [{id: agent, role: agent}, {id: other, role: external-process}]
+repo:
+  files: {a.ts: "v1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: read, path: a.ts, tool: apply_patch}
+  - {t: 2, actor: agent, op: wait, note: permission prompt is shown and no re-check happens afterwards}
+  - {t: 3, actor: other, op: external_edit, path: a.ts, content: "v1\next\n"}
+  - {t: 4, actor: agent, op: write, path: a.ts, tool: apply_patch, based_on: 1, content: "v2\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {a.ts: "v2\next\n"}
+oracle:
+  - {type: no_lost_update, path: a.ts, contains: ["ext", "v2"]}
+  - {type: detected_by, step: 4}
+failure_baseline: The patch is written after the prompt without re-checking the file and removes the external change.
+proposed_fix: Conditional write (writeIfUnchanged) as in V2 core

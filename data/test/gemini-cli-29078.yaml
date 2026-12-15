@@ -1,0 +1,24 @@
+id: gemini-cli-29078
+source: {tool: Gemini CLI, repo: google-gemini/gemini-cli, issue: 29078, url: 'https://github.com/google-gemini/gemini-cli/issues/29078', title: 'bug(tools): concurrent file writes suffer lost-update race (no atomic write or per-path locking)', opened: '2026-08-25', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source file
+actors: [{id: call1, role: parallel-tool-call}, {id: call2, role: parallel-tool-call}]
+repo:
+  files: {m.ts: "a\nb\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: call1, op: read, path: m.ts}
+  - {t: 2, actor: call2, op: read, path: m.ts}
+  - {t: 3, actor: call1, op: write, path: m.ts, based_on: 1, content: "A\nb\n"}
+  - {t: 4, actor: call2, op: write, path: m.ts, based_on: 2, content: "a\nB\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {m.ts: "A\nB\n"}
+oracle:
+  - {type: no_lost_update, path: m.ts, contains: ["A", "B"]}
+  - {type: detected_by, step: 4}
+failure_baseline: Both edits read the original and the last write wins, so one edit is lost.
+proposed_fix: Atomic writes or per-path locking

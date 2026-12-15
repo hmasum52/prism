@@ -1,0 +1,118 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-79354"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-79354",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "unexpected final content of gen.cfg",
+        "lost update in gen.cfg"
+      ],
+      "files": {
+        "gen.cfg": "x=0\n"
+      },
+      "detected": 3,
+      "notified": [
+        "bg"
+      ],
+      "head": {
+        "gen.cfg": "x=0\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "agent",
+          "path": "gen.cfg",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-79354_worktree_agent/gen.cfg has been edited. Here's the result of running `cat -n` on /workspace/claude-code-79354_worktree_agent/gen.cfg:\n     1\tx=2\n"
+        },
+        {
+          "t": 4,
+          "actor": "bg",
+          "path": "gen.cfg",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-79354_worktree_bg/gen.cfg has been edited. Here's the result of running `cat -n` on /workspace/claude-code-79354_worktree_bg/gen.cfg:\n     1\tx=0\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 3,
+          "actor": "agent",
+          "path": "gen.cfg",
+          "version": 2,
+          "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 4,
+          "actor": "bg",
+          "path": "gen.cfg",
+          "version": 3,
+          "sha256": "37e0c6923c2fb45631ba624c41d47367574b3040d10904a03194a503bbc51e8f",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "bg",
+          "t": 4,
+          "path": "gen.cfg",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 8011,
+        "output": 321,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 8011,
+          "output": 321,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

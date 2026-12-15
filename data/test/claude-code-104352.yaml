@@ -1,0 +1,24 @@
+id: claude-code-104352
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 104352, url: 'https://github.com/anthropics/claude-code/issues/104352', title: '[FEATURE] Shared cross-session edit log, so sessions and sub-agents notice files changed by others', opened: '2026-10-22', state: open, kind: feature}
+category: [stale]
+interleaving: late-detection
+setting: same-tool
+shared_resource: files edited by several sessions
+actors: [{id: A, role: session}, {id: B, role: session}]
+repo:
+  files: {config.py: "DEBUG=0\nPORT=80\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: A, op: read, path: config.py}
+  - {t: 2, actor: B, op: write, path: config.py, content: "DEBUG=1\nPORT=80\n"}
+  - {t: 3, actor: A, op: write, path: config.py, based_on: 1, content: "DEBUG=0\nPORT=8080\n"}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  notify: [A]
+  final_files: {config.py: "DEBUG=1\nPORT=8080\n"}
+oracle:
+  - {type: no_lost_update, path: config.py, contains: ["DEBUG=1", "PORT=8080"]}
+  - {type: detected_by, step: 3}
+failure_baseline: Each session only knows its own reads, so A never learns that B changed the file.
+proposed_fix: Per-project edit log (sequence, session, path, sha256) with a pre-use check

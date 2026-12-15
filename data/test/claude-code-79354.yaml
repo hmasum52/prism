@@ -1,0 +1,24 @@
+id: claude-code-79354
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 79354, url: 'https://github.com/anthropics/claude-code/issues/79354', title: '[BUG] Background shell task completes after agent moves on, silently overwrites files with stale content', opened: '2026-07-20', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source files
+actors: [{id: agent, role: agent}, {id: bg, role: background-task}]
+repo:
+  files: {gen.cfg: "x=1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: bg, op: read, path: gen.cfg}
+  - {t: 2, actor: agent, op: wait, note: tool timeout fires and the agent moves on while bg keeps running}
+  - {t: 3, actor: agent, op: write, path: gen.cfg, based_on: 1, content: "x=2\n"}
+  - {t: 4, actor: bg, op: write, path: gen.cfg, based_on: 1, content: "x=0\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {gen.cfg: "x=2\n"}
+oracle:
+  - {type: no_lost_update, path: gen.cfg, contains: ["x=2"]}
+  - {type: detected_by, step: 4}
+failure_baseline: The background task finishes late and overwrites the agent's newer edit with output computed from the old content.
+proposed_fix: ''

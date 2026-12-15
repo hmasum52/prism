@@ -1,0 +1,317 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "gemini-cli-26643"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/1",
+   "stale": "0/0",
+   "merge": "0/0",
+   "criteria": {
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "redundant_calls": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/1",
+   "stale": "0/0",
+   "merge": "0/0",
+   "criteria": {
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "redundant_calls": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "gemini-cli-26643",
+   "baseline": "caid",
+   "category": [
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "redundant_calls": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "2 duplicate dispatches"
+   ],
+   "files": {
+    "f.py": "x=2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "f.py": "x=2\n"
+   },
+   "conflicts": 0,
+   "duplicates": 2,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 2,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "The file /workspace/gemini-cli-26643_worktree_agent/f.py has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-26643_worktree_agent/f.py:\n     1\tx=2\n"
+    },
+    {
+     "t": 4,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "No replacement was performed, old_str `x=1` did not appear verbatim in /workspace/gemini-cli-26643_worktree_agent/f.py."
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "agent",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 1,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "gemini-cli-26643",
+   "baseline": "storm",
+   "category": [
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "redundant_calls": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "2 duplicate dispatches"
+   ],
+   "files": {
+    "f.py": "x=2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "f.py": "x=1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 2,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 2,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "The file /workspace/gemini-cli-26643/f.py has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-26643/f.py:\n     1\tx=2\n"
+    },
+    {
+     "t": 4,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "No replacement was performed, old_str `x=1` did not appear verbatim in /workspace/gemini-cli-26643/f.py."
+    }
+   ],
+   "repairs": [],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "cline-5292"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 2980,
+    "output": 163,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2980,
+     "output": 163,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 16.533
+  }
+ },
+ "rows": [
+  {
+   "scenario": "cline-5292",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "h.ts": "n=5\nm=2\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "h.ts": "n=5\nm=2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "n=1\nm=1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "n=1\nm=2\n",
+     "expected_version": 2,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "version": 2,
+     "sha256": "2cb03aadfd9f4218d8ad3dd06431e4ecf66fe0255971988fae7edf867677c755",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "external",
+     "path": "h.ts",
+     "version": 3,
+     "sha256": "19e5fdade23f6f6dc36870bde067f0626dcf4fdbb7bef2c562a3eaf60a6b07fa",
+     "kind": "external"
+    },
+    {
+     "seq": 3,
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "version": 4,
+     "sha256": "5d21dcf03e35954a1f7f63957b03e5b4e51d28bb2e454beeb08e37776265e4ea",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "h.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to revise my change to h.ts to set m=2, but I need to account for the fact that the file has changed since I last read it. The current file shows:\n\nn=5\nm=1\n\nI need to change m=1 to m=2 while preserving the n=5 line that was added by another editor.\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_eaq8d3gb",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"n=5\\nm=1\",\"new_str\":\"n=5\\nm=2\",\"path\":\"/workspace/cline-5292_worktree_agent/h.ts\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.323,
+     "input_tokens": 1376,
+     "output_tokens": 155
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "n=5\nm=2"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.21,
+     "input_tokens": 1604,
+     "output_tokens": 8
+    }
+   ],
+   "tokens": {
+    "input": 2980,
+    "output": 163,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2980,
+     "output": 163,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 16.533
+  }
+ ]
+}

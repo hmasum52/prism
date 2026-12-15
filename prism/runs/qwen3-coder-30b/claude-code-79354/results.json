@@ -1,0 +1,202 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-79354"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 2992,
+    "output": 143,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2992,
+     "output": 143,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 14.542
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-79354",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of gen.cfg",
+    "lost update in gen.cfg"
+   ],
+   "files": {
+    "gen.cfg": "x=0\n"
+   },
+   "detected": 3,
+   "notified": [
+    "bg"
+   ],
+   "head": {
+    "gen.cfg": "x=0\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=2\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=0\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "version": 3,
+     "sha256": "37e0c6923c2fb45631ba624c41d47367574b3040d10904a03194a503bbc51e8f",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "bg",
+     "t": 4,
+     "path": "gen.cfg",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to update the gen.cfg file so that x is 0, but I see that the file has already been changed to x=2. I'll update it back to x=0.",
+      "tool_calls": [
+       {
+        "id": "call_77tk90bl",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-79354_worktree_bg/gen.cfg\",\"old_str\":\"x=2\",\"new_str\":\"x=0\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 10.311,
+     "input_tokens": 1404,
+     "output_tokens": 112
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the gen.cfg file so that x is 0 as requested. The file now contains only one line with the value x=0."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.231,
+     "input_tokens": 1588,
+     "output_tokens": 31
+    }
+   ],
+   "tokens": {
+    "input": 2992,
+    "output": 143,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2992,
+     "output": 143,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 14.542
+  }
+ ]
+}

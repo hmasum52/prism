@@ -1,0 +1,23 @@
+id: opencode-60509
+source: {tool: OpenCode, repo: anomalyco/opencode, issue: 60509, url: 'https://github.com/anomalyco/opencode/issues/60509', title: edit and write can silently lose a concurrent successful file update, opened: '2026-10-30', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source file
+actors: [{id: edit_call, role: parallel-tool-call}, {id: write_call, role: parallel-tool-call}]
+repo:
+  files: {c.ts: "base\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: edit_call, op: read, path: c.ts, tool: edit, note: edit holds the process-wide FileMutation lock}
+  - {t: 2, actor: write_call, op: write, path: c.ts, tool: write, content: "W\n", note: write does not take the lock and reports success}
+  - {t: 3, actor: edit_call, op: write, path: c.ts, tool: edit, based_on: 1, content: "base-edited\n"}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {c.ts: "W-edited\n"}
+oracle:
+  - {type: no_lost_update, path: c.ts, contains: ["W"]}
+  - {type: detected_by, step: 3}
+failure_baseline: Both calls report success but only the edit's stale snapshot remains.
+proposed_fix: ''

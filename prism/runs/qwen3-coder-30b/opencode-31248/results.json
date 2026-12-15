@@ -1,0 +1,403 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "opencode-31248"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 21734,
+    "output": 894,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 21734,
+     "output": 894,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 8,
+   "failed_calls": 0,
+   "live_model_seconds": 87.409
+  }
+ },
+ "rows": [
+  {
+   "scenario": "opencode-31248",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "e.txt": "e1\nX\n",
+    "p.txt": "p1\nX\n",
+    "s.txt": "s1\nX\n",
+    "w.txt": "w1\nX\n"
+   },
+   "detected": 5,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "e.txt": "e1\nX\n",
+    "p.txt": "p1\nX\n",
+    "s.txt": "s1\nX\n",
+    "w.txt": "w1\nX\n"
+   },
+   "conflicts": 4,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "e1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "w1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "p1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "op": "write",
+     "tool": "shell",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 4,
+     "content": "s1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 5,
+     "actor": "external",
+     "path": "e.txt",
+     "version": 2,
+     "sha256": "6a9959baf9655d763bd8e3ba3e4125def9b20e6055d6ac0418b2c3cb6be2ce93",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 6,
+     "actor": "external",
+     "path": "w.txt",
+     "version": 2,
+     "sha256": "ecca83184748899426f41fe21bd37adf77a5b439ee54f3b539c5d2c44ccd9b75",
+     "kind": "external"
+    },
+    {
+     "seq": 3,
+     "t": 7,
+     "actor": "external",
+     "path": "p.txt",
+     "version": 2,
+     "sha256": "86d40c7e864292bc656049c4265ea934628fefb8b87d2fc77726afa4096aa573",
+     "kind": "external"
+    },
+    {
+     "seq": 4,
+     "t": 8,
+     "actor": "external",
+     "path": "s.txt",
+     "version": 2,
+     "sha256": "0b8f0d59256c3d91a75fc58a849724f170b44f498d4cfc410e220006b8839aad",
+     "kind": "external"
+    },
+    {
+     "seq": 5,
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "version": 3,
+     "sha256": "94dca24363c33b75fc17058e7199c5519351d125d873ce78ddbd4a590bbb0abc",
+     "kind": "write"
+    },
+    {
+     "seq": 6,
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "version": 3,
+     "sha256": "c2787a7b09952700c0e0c85327e5ef8063ed10790ba8674b6bdf347121504a0e",
+     "kind": "write"
+    },
+    {
+     "seq": 7,
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "version": 3,
+     "sha256": "faab255d2dfea52e76dce93933cebc513a3b642d1fdbd7c0219f1f535a26def7",
+     "kind": "write"
+    },
+    {
+     "seq": 8,
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "version": 3,
+     "sha256": "c24ada48ba18130d39bdd0105103c4d9c482da00d356dec8b6efe5d9658994e0",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 9,
+     "path": "e.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 10,
+     "path": "w.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 11,
+     "path": "p.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 12,
+     "path": "s.txt",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 8,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `e.txt` to change `e0` to `e1`. However, I see that the file has been updated by an external editor and now contains `e0` followed by `X`. My task is to change only the first line from `e0` to `e1`, while preserving the rest of the content.\n\nLet me revise my change to account for the current state of the file.",
+      "tool_calls": [
+       {
+        "id": "call_r6lwrfrj",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/e.txt\",\"old_str\":\"e0\\nX\",\"new_str\":\"e1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 16.692,
+     "input_tokens": 1821,
+     "output_tokens": 161
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `e0` to `e1` in the e.txt file while preserving the rest of the content. The file now shows:\n\n1\te1\n2\tX\n\nThis fulfills the manager's instruction to change e0 to e1 in e.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.409,
+     "input_tokens": 2054,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `w.txt` to change `w0` to `w1`. Looking at the current state of the file, I can see it contains `w0` followed by `X`. My task is to change only the first line from `w0` to `w1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_glmk427f",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/w.txt\",\"old_str\":\"w0\\nX\",\"new_str\":\"w1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.348,
+     "input_tokens": 2354,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `w0` to `w1` in the w.txt file while preserving the rest of the content. The file now shows:\n\n1\tw1\n2\tX\n\nThis fulfills the manager's instruction to change w0 to w1 in w.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.672,
+     "input_tokens": 2569,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `p.txt` to change `p0` to `p1`. Looking at the current state of the file, I can see it contains `p0` followed by `X`. My task is to change only the first line from `p0` to `p1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_1mchwv2r",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/p.txt\",\"old_str\":\"p0\\nX\",\"new_str\":\"p1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.731,
+     "input_tokens": 2869,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `p0` to `p1` in the p.txt file while preserving the rest of the content. The file now shows:\n\n1\tp1\n2\tX\n\nThis fulfills the manager's instruction to change p0 to p1 in p.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.359,
+     "input_tokens": 3084,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `s.txt` to change `s0` to `s1`. Looking at the current state of the file, I can see it contains `s0` followed by `X`. My task is to change only the first line from `s0` to `s1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_rtgedibs",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/s.txt\",\"old_str\":\"s0\\nX\",\"new_str\":\"s1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.682,
+     "input_tokens": 3384,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `s0` to `s1` in the s.txt file while preserving the rest of the content. The file now shows:\n\n1\ts1\n2\tX\n\nThis fulfills the manager's instruction to change s0 to s1 in s.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.516,
+     "input_tokens": 3599,
+     "output_tokens": 76
+    }
+   ],
+   "tokens": {
+    "input": 21734,
+    "output": 894,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 21734,
+     "output": 894,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 8,
+   "failed_calls": 0,
+   "live_model_seconds": 87.409
+  }
+ ]
+}

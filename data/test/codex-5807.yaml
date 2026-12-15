@@ -1,0 +1,23 @@
+id: codex-5807
+source: {tool: Codex, repo: openai/codex, issue: 5807, url: 'https://github.com/openai/codex/issues/5807', title: 'Critical bug: Codex ignores file timestamps and can corrupt files.', opened: '2025-10-27', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-user
+shared_resource: source file
+actors: [{id: agent, role: agent}, {id: user, role: user}]
+repo:
+  files: {main.c: "int a;\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: read, path: main.c}
+  - {t: 2, actor: user, op: external_edit, path: main.c, content: "int a;\nint u;\n"}
+  - {t: 3, actor: agent, op: write, path: main.c, based_on: 1, content: "int a;\nint g;\n"}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {main.c: "int a;\nint u;\nint g;\n"}
+oracle:
+  - {type: no_lost_update, path: main.c, contains: ["int u;", "int g;"]}
+  - {type: detected_by, step: 3}
+failure_baseline: Codex writes without checking file state and removes the user's external edit.
+proposed_fix: Check the file timestamp before editing and re-read if it changed

@@ -1,0 +1,427 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-79354"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4433,
+    "output": 278,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4433,
+     "output": 278,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 6.151
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 6104,
+    "output": 196,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6104,
+     "output": 196,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 5.807
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-79354",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of gen.cfg",
+    "lost update in gen.cfg"
+   ],
+   "files": {
+    "gen.cfg": "x=0\n"
+   },
+   "detected": 4,
+   "notified": [
+    "bg"
+   ],
+   "head": {
+    "gen.cfg": "x=0\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "x=2\n"
+    },
+    {
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "x=0\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "bg",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "gen.cfg"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "bg",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll resolve the merge conflict in gen.cfg by examining the file and merging the changes properly.",
+      "tool_calls": [
+       {
+        "id": "call_jc5t9tun",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/claude-code-79354_worktree_bg/gen.cfg\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.798,
+     "input_tokens": 1309,
+     "output_tokens": 65
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict in gen.cfg. The file has conflicting changes:\n- My version (from the task): x=0\n- Main version: x=2\n\nSince the task specifically instructed to regenerate gen.cfg so that x is 0, I need to keep the value 0. Let me resolve this conflict by keeping the correct value.",
+      "tool_calls": [
+       {
+        "id": "call_na6wcfkh",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"new_str\":\"x=0\",\"old_str\":\"\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\nx=0\\n=======\\nx=2\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/claude-code-79354_worktree_bg/gen.cfg\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.912,
+     "input_tokens": 1449,
+     "output_tokens": 154
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in gen.cfg has been resolved. I kept the value x=0 as instructed in the task, which matches what was already present in my version of the file before the merge. The conflict markers have been removed and the file now contains the correct content with x=0."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.441,
+     "input_tokens": 1675,
+     "output_tokens": 59
+    }
+   ],
+   "tokens": {
+    "input": 4433,
+    "output": 278,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4433,
+     "output": 278,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 6.151
+  },
+  {
+   "scenario": "claude-code-79354",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of gen.cfg",
+    "lost update in gen.cfg"
+   ],
+   "files": {
+    "gen.cfg": "x=0\n"
+   },
+   "detected": 4,
+   "notified": [
+    "bg"
+   ],
+   "head": {
+    "gen.cfg": "x=1\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=2\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=0\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "bg",
+     "t": 4,
+     "path": "gen.cfg",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+       {
+        "id": "call_bndgtix1",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/claude-code-79354/gen.cfg\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.276,
+     "input_tokens": 1911,
+     "output_tokens": 43
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to regenerate gen.cfg so that x is 0. However, I see that the file has already been updated by another agent to set x=2. I'll update it to x=0 as requested.",
+      "tool_calls": [
+       {
+        "id": "call_dhjqd45o",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-79354/gen.cfg\",\"old_str\":\"x=2\",\"new_str\":\"x=0\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.369,
+     "input_tokens": 2007,
+     "output_tokens": 113
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the gen.cfg file to set x=0 as requested. The file now contains only one line with the value x=0, which matches what was requested in the task.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.162,
+     "input_tokens": 2186,
+     "output_tokens": 40
+    }
+   ],
+   "tokens": {
+    "input": 6104,
+    "output": 196,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6104,
+     "output": 196,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 5.807
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+category,approach,sum,count,rate,label
+all,caid,4,24,0.16666666666666666,4/24
+all,storm,6,24,0.25,6/24
+all,prism,15,24,0.625,15/24
+delayed,caid,0,4,0.0,0/4
+delayed,storm,0,4,0.0,0/4
+delayed,prism,1,4,0.25,1/4
+merge,caid,0,3,0.0,0/3
+merge,storm,1,3,0.3333333333333333,1/3
+merge,prism,2,3,0.6666666666666666,2/3
+stale,caid,4,19,0.21052631578947367,4/19
+stale,storm,6,19,0.3157894736842105,6/19
+stale,prism,13,19,0.6842105263157895,13/19

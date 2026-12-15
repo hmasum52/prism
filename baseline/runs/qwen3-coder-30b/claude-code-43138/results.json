@@ -1,0 +1,421 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-43138"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4638,
+    "output": 325,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4638,
+     "output": 325,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.053
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 6508,
+    "output": 296,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6508,
+     "output": 296,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 6.379
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-43138",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+   },
+   "detected": 4,
+   "notified": [
+    "sub1"
+   ],
+   "head": {
+    "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "sub2",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "a=1\nb=2\nc=3\n"
+    },
+    {
+     "t": 4,
+     "actor": "sub1",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "a=1\nb=2\nd=4\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "sub2",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "sub1",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "i18n.js"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "sub1",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll resolve the merge conflict in i18n.js by examining the file and merging the changes correctly.",
+      "tool_calls": [
+       {
+        "id": "call_gizzba6q",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/claude-code-43138_worktree_sub1/i18n.js\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.048,
+     "input_tokens": 1344,
+     "output_tokens": 72
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the merge conflict in i18n.js. The conflict shows that:\n- My change (from the original task) added `d=4` \n- The main branch added `c=3`\n\nI need to keep both changes since they're not conflicting with each other. Let me resolve this by combining both lines.",
+      "tool_calls": [
+       {
+        "id": "call_0jd72nm2",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"a=1\\nb=2\\n\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\nd=4\\n=======\\nc=3\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/claude-code-43138_worktree_sub1/i18n.js\",\"new_str\":\"a=1\\nb=2\\nc=3\\nd=4\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.267,
+     "input_tokens": 1509,
+     "output_tokens": 175
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully resolved the merge conflict in i18n.js. The file now contains all the necessary changes:\n\n1. Original lines: a=1 and b=2\n2. My change from the original task: d=4\n3. The change from the main branch: c=3\n\nAll four lines are present in the file, properly merged without any conflicts."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.738,
+     "input_tokens": 1785,
+     "output_tokens": 78
+    }
+   ],
+   "tokens": {
+    "input": 4638,
+    "output": 325,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4638,
+     "output": 325,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.053
+  },
+  {
+   "scenario": "claude-code-43138",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+   },
+   "detected": 4,
+   "notified": [
+    "sub1"
+   ],
+   "head": {
+    "i18n.js": "a=1\nb=2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "sub2",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "a=1\nb=2\nc=3\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "sub1",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "a=1\nb=2\nd=4\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "sub1",
+     "t": 4,
+     "path": "i18n.js",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line `d=4` to the end of i18n.js, but it seems another agent (sub2) has already modified the file by adding `c=3`. I'll need to account for this change in my edit.\n\nLet me view the current state of the file again to make sure I understand what's there:",
+      "tool_calls": [
+       {
+        "id": "call_n7dycpyr",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/claude-code-43138/i18n.js\",\"command\":\"view\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.468,
+     "input_tokens": 1974,
+     "output_tokens": 119
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll add the line `d=4` to the end of the file, after the existing lines:",
+      "tool_calls": [
+       {
+        "id": "call_5t2j0a4d",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/claude-code-43138/i18n.js\",\"command\":\"str_replace\",\"old_str\":\"a=1\\nb=2\\nc=3\",\"new_str\":\"a=1\\nb=2\\nc=3\\nd=4\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.415,
+     "input_tokens": 2163,
+     "output_tokens": 115
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line `d=4` to the end of i18n.js as requested. The file now contains:\n\n1. a=1\n2. b=2\n3. c=3\n4. d=4\n\nThis completes the task assigned by the manager."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.496,
+     "input_tokens": 2371,
+     "output_tokens": 62
+    }
+   ],
+   "tokens": {
+    "input": 6508,
+    "output": 296,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6508,
+     "output": 296,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 6.379
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+id: opencode-54026
+source: {tool: OpenCode, repo: anomalyco/opencode, issue: 54026, url: 'https://github.com/anomalyco/opencode/issues/54026', title: 'Reverting a message restores the whole worktree and discards other sessions'' uncommitted changes', opened: '2026-10-08', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: working tree (uncommitted changes)
+actors: [{id: A, role: session}, {id: B, role: session}]
+repo:
+  files: {a.py: "a0\n", b.py: "b0\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: A, op: write, path: a.py, content: "a1\n", note: message 1 of session A}
+  - {t: 2, actor: B, op: write, path: b.py, content: "b1\n"}
+  - {t: 3, actor: B, op: write, path: test_b.py, content: "assert True\n"}
+  - {t: 4, actor: A, op: write, path: a.py, content: "a2\n", note: message 2 of session A}
+  - {t: 5, actor: A, op: revert, to_step: 1, scope: whole_worktree, note: reverting message 2 restores the snapshot taken at step 1}
+expected:
+  must_detect: true
+  detect_by_step: 5
+  final_files: {a.py: "a1\n", b.py: "b1\n", test_b.py: "assert True\n"}
+oracle:
+  - {type: file_equals, path: a.py, content: "a1\n"}
+  - {type: file_equals, path: b.py, content: "b1\n"}
+  - {type: file_equals, path: test_b.py, content: "assert True\n"}
+failure_baseline: The revert restores the whole worktree, so B's modified file is reset and B's new test file is deleted.
+proposed_fix: Scope revert to files the message changed; warn before discarding

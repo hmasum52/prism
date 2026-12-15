@@ -1,0 +1,180 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "opencode-30765"
+  ]
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 3152,
+    "output": 199,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3152,
+     "output": 199,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 20.111
+  }
+ },
+ "rows": [
+  {
+   "scenario": "opencode-30765",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "app.py": "TIMEOUT = 60\nPORT = 8080\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "TIMEOUT = 60\nPORT = 8000\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "app.py",
+     "version": 2,
+     "sha256": "2be8f008c34d4cd8b45168e4f4385343780dce48f27c78f7b16987afe15e0a09",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "version": 3,
+     "sha256": "2f8bffb748e7d34718d5674a32b94d96ab5f8630d7acc04ea498c39eb714119d",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to update the TIMEOUT value from 30 to 60 in the app.py file. Looking at the current content, I see that TIMEOUT is set to 30 and PORT is set to 8080. I'll change the TIMEOUT value to 60 while keeping the PORT value as it is.",
+      "tool_calls": [
+       {
+        "id": "call_1etfu6u3",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-30765_worktree_agent/app.py\",\"old_str\":\"TIMEOUT = 30\\nPORT = 8080\",\"new_str\":\"TIMEOUT = 60\\nPORT = 8080\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 15.66,
+     "input_tokens": 1455,
+     "output_tokens": 159
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the TIMEOUT value from 30 to 60 in the app.py file while keeping the PORT value as 8080. The change has been applied successfully.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.451,
+     "input_tokens": 1697,
+     "output_tokens": 40
+    }
+   ],
+   "tokens": {
+    "input": 3152,
+    "output": 199,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3152,
+     "output": 199,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 20.111
+  }
+ ]
+}

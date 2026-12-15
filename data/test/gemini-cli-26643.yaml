@@ -1,0 +1,23 @@
+id: gemini-cli-26643
+source: {tool: Gemini CLI, repo: google-gemini/gemini-cli, issue: 26643, url: 'https://github.com/google-gemini/gemini-cli/issues/26643', title: 'bug(core): redundant parallel tool calls due to wait_for_previous default', opened: '2026-05-07', state: closed, kind: bug}
+category: [delayed]
+interleaving: redundant-parallel
+setting: same-tool
+shared_resource: files / search results
+actors: [{id: agent, role: agent}]
+repo:
+  files: {f.py: "x=1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: call, tool: search, args: {query: foo}, parallel_group: g1}
+  - {t: 2, actor: agent, op: call, tool: search, args: {query: foo}, parallel_group: g1}
+  - {t: 3, actor: agent, op: call, tool: edit, path: f.py, args: {old: "x=1", new: "x=2"}, parallel_group: g2}
+  - {t: 4, actor: agent, op: call, tool: edit, path: f.py, args: {old: "x=1", new: "x=2"}, parallel_group: g2}
+expected:
+  must_detect: false
+  final_files: {f.py: "x=2\n"}
+oracle:
+  - {type: no_redundant_call, max_duplicates: 0}
+  - {type: file_equals, path: f.py, content: "x=2\n"}
+failure_baseline: The scheduler runs identical calls in parallel, which duplicates work and applies the same edit twice.
+proposed_fix: Deduplicate identical calls or default to sequential execution

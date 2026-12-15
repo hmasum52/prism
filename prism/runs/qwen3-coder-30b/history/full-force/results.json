@@ -1,0 +1,3682 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-104352",
+   "claude-code-43138",
+   "claude-code-79354",
+   "claude-code-90943",
+   "claude-code-94794",
+   "claude-code-97795",
+   "cline-5292",
+   "cline-7166",
+   "codex-13554",
+   "codex-36719",
+   "codex-37226",
+   "codex-38541",
+   "codex-55884",
+   "codex-5807",
+   "gemini-cli-22945",
+   "gemini-cli-26643",
+   "gemini-cli-29078",
+   "opencode-30765",
+   "opencode-31248",
+   "opencode-31776",
+   "opencode-54026",
+   "opencode-60509",
+   "pi-2327",
+   "pi-9389"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ]
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 24,
+   "errors": 0,
+   "overall": "15/24",
+   "delayed": "1/4",
+   "stale": "13/19",
+   "merge": "2/3",
+   "criteria": {
+    "detection": "18/21",
+    "early_detection": "1/1",
+    "false_conflicts": "0/1",
+    "notification": "2/2",
+    "operation_attempted": "24/24",
+    "preservation": "21/24",
+    "redundant_calls": "0/2",
+    "repair_completed": "18/18"
+   },
+   "tokens": {
+    "input": 84765,
+    "output": 4824,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 84765,
+     "output": 4824,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 49,
+   "failed_calls": 0,
+   "live_model_seconds": 474.546
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-104352",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "notification": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "config.py": "DEBUG=1\nPORT=8080\n"
+   },
+   "detected": 2,
+   "notified": [
+    "A"
+   ],
+   "head": {
+    "config.py": "DEBUG=1\nPORT=8080\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "config.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "DEBUG=1\nPORT=80\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "A",
+     "path": "config.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "DEBUG=0\nPORT=8080\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "B",
+     "path": "config.py",
+     "version": 2,
+     "sha256": "52f7ade183a4c078cf87efe3830b74ab4a1bbf6f968ee2a721c2255b4c6c1091",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "A",
+     "path": "config.py",
+     "version": 3,
+     "sha256": "a9457b28560d7b74b48fe852d6a0e789ea631bafdab0c4b963b1ad976299fb05",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "A",
+     "t": 3,
+     "path": "config.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to update the PORT value from 80 to 8080 in the config.py file. Looking at the current content, I can see that DEBUG=1 has been set by another engineer, and I need to change PORT=80 to PORT=8080 while keeping the DEBUG=1 setting.\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_vnwmucu1",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-104352_worktree_A/config.py\",\"old_str\":\"DEBUG=1\\nPORT=80\",\"new_str\":\"DEBUG=1\\nPORT=8080\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 15.959,
+     "input_tokens": 1440,
+     "output_tokens": 158
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the config.py file to set PORT to 8080 while keeping the DEBUG=1 setting that was already applied by another engineer. The changes have been made successfully.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.991,
+     "input_tokens": 1682,
+     "output_tokens": 40
+    }
+   ],
+   "tokens": {
+    "input": 3122,
+    "output": 198,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3122,
+     "output": 198,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 20.95
+  },
+  {
+   "scenario": "claude-code-43138",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+   },
+   "detected": 3,
+   "notified": [
+    "sub1"
+   ],
+   "head": {
+    "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "sub2",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "a=1\nb=2\nc=3\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "sub1",
+     "path": "i18n.js",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "a=1\nb=2\nd=4\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "sub2",
+     "path": "i18n.js",
+     "version": 2,
+     "sha256": "b9749d58fdf3a15842b92c9b33bad1f3a9874e02e37b2d5fe1fb7bdefa963f67",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "sub1",
+     "path": "i18n.js",
+     "version": 3,
+     "sha256": "b2af7380930da2257cbabc52a0411cdf3ea02a6b59708b75658f97acf9f0a7d9",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "sub1",
+     "t": 4,
+     "path": "i18n.js",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line \"d=4\" to the end of i18n.js, but I see that there's already a \"c=3\" line added by another engineer. So I'll add \"d=4\" after \"c=3\".\n\nLet me revise my change to include both the existing content and my addition:",
+      "tool_calls": [
+       {
+        "id": "call_prsrjc8b",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-43138_worktree_sub1/i18n.js\",\"old_str\":\"a=1\\nb=2\\nc=3\",\"new_str\":\"a=1\\nb=2\\nc=3\\nd=4\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 16.014,
+     "input_tokens": 1474,
+     "output_tokens": 166
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line \"d=4\" to the end of i18n.js. The file now contains:\n\n1\ta=1\n2\tb=2\n3\tc=3\n4\td=4\n\nThis change includes both the existing content (a=1, b=2, c=3) and my addition of d=4, which will satisfy the requirements while preserving the work done by the other engineer."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.98,
+     "input_tokens": 1741,
+     "output_tokens": 90
+    }
+   ],
+   "tokens": {
+    "input": 3215,
+    "output": 256,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3215,
+     "output": 256,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 24.994
+  },
+  {
+   "scenario": "claude-code-79354",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of gen.cfg",
+    "lost update in gen.cfg"
+   ],
+   "files": {
+    "gen.cfg": "x=0\n"
+   },
+   "detected": 3,
+   "notified": [
+    "bg"
+   ],
+   "head": {
+    "gen.cfg": "x=0\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=2\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=0\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "agent",
+     "path": "gen.cfg",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "bg",
+     "path": "gen.cfg",
+     "version": 3,
+     "sha256": "37e0c6923c2fb45631ba624c41d47367574b3040d10904a03194a503bbc51e8f",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "bg",
+     "t": 4,
+     "path": "gen.cfg",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to update the gen.cfg file so that x is 0, but I see that the file has already been changed to x=2. I'll update it back to x=0.",
+      "tool_calls": [
+       {
+        "id": "call_77tk90bl",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-79354_worktree_bg/gen.cfg\",\"old_str\":\"x=2\",\"new_str\":\"x=0\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 10.311,
+     "input_tokens": 1404,
+     "output_tokens": 112
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the gen.cfg file so that x is 0 as requested. The file now contains only one line with the value x=0."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.231,
+     "input_tokens": 1588,
+     "output_tokens": 31
+    }
+   ],
+   "tokens": {
+    "input": 2992,
+    "output": 143,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2992,
+     "output": 143,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 14.542
+  },
+  {
+   "scenario": "claude-code-90943",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "detection due at step 4, observed None"
+   ],
+   "files": {
+    "a.txt": "A1\n",
+    "b.txt": "B1\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "a.txt": "A1\n",
+    "b.txt": "B1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "a.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "A1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "b.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "B1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "A",
+     "path": "a.txt",
+     "version": 2,
+     "sha256": "4fc93a7e3b47e4212e938e7565c56b87fea6951468f59b1fd19cc4c1d8343f22",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "B",
+     "path": "b.txt",
+     "version": 2,
+     "sha256": "f73142bdf6a916819079f148abf45f28c45f2a9dfb777803d0ce618c0d7ec965",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "claude-code-94794",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "x=2\ny=3\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "app.py": "x=2\ny=3\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "x=1\ny=3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "app.py",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "app.py",
+     "version": 3,
+     "sha256": "d8f4006fd7b25dd64991ef896b5cfd2a1eb09bfd9ca2f46db1e39e7e24e55506",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line y=3 to the end of app.py, but I see that the file has already been changed from x=1 to x=2 by another editor. I'll add y=3 after the current content.",
+      "tool_calls": [
+       {
+        "id": "call_ce5396qz",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/claude-code-94794_worktree_agent/app.py\",\"old_str\":\"x=2\",\"new_str\":\"x=2\\ny=3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 12.0,
+     "input_tokens": 1414,
+     "output_tokens": 125
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've added the line y=3 to the end of app.py as requested. The file now contains:\n\nx=2\ny=3\n\nThis satisfies the requirement to add y=3 to the end of the file, while preserving the existing content (x=2 that was added by another editor) and incorporating my change."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 6.618,
+     "input_tokens": 1618,
+     "output_tokens": 68
+    }
+   ],
+   "tokens": {
+    "input": 3032,
+    "output": 193,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3032,
+     "output": 193,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.618
+  },
+  {
+   "scenario": "claude-code-97795",
+   "baseline": "prism",
+   "category": [
+    "merge"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "lib.py": "A\nB\n"
+   },
+   "detected": 2,
+   "notified": [
+    "L1",
+    "L2"
+   ],
+   "head": {
+    "lib.py": "A\nB\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "L1",
+     "path": "lib.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "A\nb\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "L2",
+     "path": "lib.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "a\nB\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "L1",
+     "path": "lib.py",
+     "version": 2,
+     "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "L2",
+     "path": "lib.py",
+     "version": 3,
+     "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "L2",
+     "t": 2,
+     "path": "lib.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to change the second line of lib.py from \"b\" to \"B\". Looking at the current content, I can see that the file now has \"A\" as the first line and \"b\" as the second line. I need to modify the second line to be \"B\".\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_8cdmi893",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"A\\nb\",\"new_str\":\"A\\nB\",\"path\":\"/workspace/claude-code-97795_worktree_L2/lib.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.193,
+     "input_tokens": 1278,
+     "output_tokens": 139
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the second line of lib.py from \"b\" to \"B\". The file now shows:\n\n1\tA\n2\tB\n\nThis satisfies the requirement to change the second line from \"b\" to \"B\"."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.113,
+     "input_tokens": 1494,
+     "output_tokens": 47
+    }
+   ],
+   "tokens": {
+    "input": 2772,
+    "output": 186,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2772,
+     "output": 186,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.306
+  },
+  {
+   "scenario": "cline-5292",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "h.ts": "n=5\nm=2\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "h.ts": "n=5\nm=2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "n=1\nm=1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "n=1\nm=2\n",
+     "expected_version": 2,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "agent",
+     "path": "h.ts",
+     "version": 2,
+     "sha256": "2cb03aadfd9f4218d8ad3dd06431e4ecf66fe0255971988fae7edf867677c755",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "external",
+     "path": "h.ts",
+     "version": 3,
+     "sha256": "19e5fdade23f6f6dc36870bde067f0626dcf4fdbb7bef2c562a3eaf60a6b07fa",
+     "kind": "external"
+    },
+    {
+     "seq": 3,
+     "t": 3,
+     "actor": "agent",
+     "path": "h.ts",
+     "version": 4,
+     "sha256": "5d21dcf03e35954a1f7f63957b03e5b4e51d28bb2e454beeb08e37776265e4ea",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "h.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to revise my change to h.ts to set m=2, but I need to account for the fact that the file has changed since I last read it. The current file shows:\n\nn=5\nm=1\n\nI need to change m=1 to m=2 while preserving the n=5 line that was added by another editor.\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_eaq8d3gb",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"n=5\\nm=1\",\"new_str\":\"n=5\\nm=2\",\"path\":\"/workspace/cline-5292_worktree_agent/h.ts\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.323,
+     "input_tokens": 1376,
+     "output_tokens": 155
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "n=5\nm=2"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.21,
+     "input_tokens": 1604,
+     "output_tokens": 8
+    }
+   ],
+   "tokens": {
+    "input": 2980,
+    "output": 163,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2980,
+     "output": 163,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 16.533
+  },
+  {
+   "scenario": "cline-7166",
+   "baseline": "prism",
+   "category": [
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "redundant_calls": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "1 duplicate dispatches"
+   ],
+   "files": {
+    "g.ts": "x=2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "g.ts": "x=2\n"
+   },
+   "conflicts": 0,
+   "duplicates": 1,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": "g.ts",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "The file /workspace/cline-7166_worktree_agent/g.ts has been edited. Here's the result of running `cat -n` on /workspace/cline-7166_worktree_agent/g.ts:\n     1\tx=2\n"
+    },
+    {
+     "t": 2,
+     "actor": "agent",
+     "path": "g.ts",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "No replacement was performed, old_str `x=1` did not appear verbatim in /workspace/cline-7166_worktree_agent/g.ts."
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "agent",
+     "path": "g.ts",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 1,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "codex-13554",
+   "baseline": "prism",
+   "category": [
+    "merge",
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "false_conflicts": false,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "1 conflicts"
+   ],
+   "files": {
+    "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2\n"
+   },
+   "detected": 2,
+   "notified": [
+    "A",
+    "B"
+   ],
+   "head": {
+    "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "def base():\n    pass\n\ndef fa():\n    return 1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "util.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "def base():\n    pass\n\ndef fb():\n    return 2\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "A",
+     "path": "util.py",
+     "version": 2,
+     "sha256": "36556d9a70bd65724a4f85835f6ba30e7f83ce7d314e3db21ef3720a63c5abb7",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "B",
+     "path": "util.py",
+     "version": 3,
+     "sha256": "bd6752f4ef41b360e0bb5525521d911072d82cd1cf268986cc507008a7e1587f",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "B",
+     "t": 2,
+     "path": "util.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll add the fb function to util.py, making sure to place it after the existing functions to avoid conflicts with the current version.\n\nLooking at the current file content, I see there's already a `fa()` function that returns 1. I need to add the `fb()` function that returns 2 after this existing function.\n\nLet me revise the file to include the fb function:",
+      "tool_calls": [
+       {
+        "id": "call_kzefxm2q",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-13554_worktree_B/util.py\",\"old_str\":\"def base():\\n    pass\\n\\ndef fa():\\n    return 1\",\"new_str\":\"def base():\\n    pass\\n\\ndef fa():\\n    return 1\\n\\ndef fb():\\n    return 2\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 16.236,
+     "input_tokens": 1312,
+     "output_tokens": 177
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the `fb()` function to util.py that returns 2, placed after the existing functions. The file now contains:\n\n1. `base()` function that does nothing\n2. `fa()` function that returns 1\n3. `fb()` function that returns 2\n\nThis change maintains compatibility with any existing code and follows the requirement to add the function at the end of the file."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.283,
+     "input_tokens": 1600,
+     "output_tokens": 84
+    }
+   ],
+   "tokens": {
+    "input": 2912,
+    "output": 261,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2912,
+     "output": 261,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 24.519
+  },
+  {
+   "scenario": "codex-36719",
+   "baseline": "prism",
+   "category": [
+    "delayed"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "notification": true,
+    "early_detection": true,
+    "operation_attempted": true
+   },
+   "failures": [],
+   "files": {
+    "session.py": "def reset_session():\n    return 'reset'\n",
+    "ui.py": "from session import reset_session\n\ndef show_reset():\n    return reset_session()\n"
+   },
+   "detected": 2,
+   "notified": [
+    "A",
+    "B"
+   ],
+   "head": {
+    "session.py": "def reset_session():\n    return 'reset'\n",
+    "ui.py": "from session import reset_session\n\ndef show_reset():\n    return reset_session()\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "A",
+     "path": "session.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "def reset_session():\n    return 'reset'\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 5,
+     "actor": "B",
+     "path": "ui.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "from session import reset_session\n\ndef show_reset():\n    return reset_session()\n",
+     "expected_version": 1,
+     "result": "accepted"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 4,
+     "actor": "A",
+     "path": "session.py",
+     "version": 2,
+     "sha256": "1df7c7c2e1936bfb97227db4ae6d0939006cf6084bf19dfd6ca6bfb8f5541d36",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 5,
+     "actor": "B",
+     "path": "ui.py",
+     "version": 2,
+     "sha256": "3a5825405575dbd18045dae88aefabdd7195b15e614bef579f18e118382634f2",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 0,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "codex-37226",
+   "baseline": "prism",
+   "category": [
+    "stale",
+    "merge"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "svc.py": "M1\nF2\nS3\n"
+   },
+   "detected": 4,
+   "notified": [
+    "main",
+    "sub"
+   ],
+   "head": {
+    "svc.py": "M1\nF2\nS3\n"
+   },
+   "conflicts": 2,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l1\nF2\nl3\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "l1\nl2\nS3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "M1\nl2\nl3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "version": 2,
+     "sha256": "505cda0188dc90d6a602ec7812646d677d67554f8fd67b98130fc728ee6ac638",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "version": 3,
+     "sha256": "03f1c5367849617408de7ea71894fb12cc02c29432be6d3919d0c83575c810fc",
+     "kind": "write"
+    },
+    {
+     "seq": 3,
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "version": 4,
+     "sha256": "6be22b8753a0bb3e786cda6dc875758bd814299b366e0734e34c64017a10e37a",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "sub",
+     "t": 5,
+     "path": "svc.py",
+     "resolved": true
+    },
+    {
+     "actor": "main",
+     "t": 6,
+     "path": "svc.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 4,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the third line of svc.py from \"l3\" to \"S3\", but I see that the file has already been changed by another engineer, and now the third line is \"l3\" in the current version (v2). Let me make the requested change on top of the current content.",
+      "tool_calls": [
+       {
+        "id": "call_5fs0uibv",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226_worktree_sub/svc.py\",\"old_str\":\"l1\\nF2\\nl3\",\"new_str\":\"l1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.331,
+     "input_tokens": 1438,
+     "output_tokens": 147
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the third line of svc.py from \"l3\" to \"S3\". The file now shows:\n\n1. l1\n2. F2\n3. S3\n\nThis satisfies the requirement specified in the task."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.208,
+     "input_tokens": 1668,
+     "output_tokens": 50
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll change the first line of svc.py from l1 to M1, taking into account the current state of the file which has been modified by others.\n\nLooking at the current content:\nl1\nF2\nS3\n\nI need to change the first line from \"l1\" to \"M1\".",
+      "tool_calls": [
+       {
+        "id": "call_ozvvx36w",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226_worktree_main/svc.py\",\"old_str\":\"l1\\nF2\\nS3\",\"new_str\":\"M1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.11,
+     "input_tokens": 1475,
+     "output_tokens": 146
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the first line of svc.py from \"l1\" to \"M1\". The file now shows:\n\n1. M1\n2. F2\n3. S3\n\nThis meets the requirement specified in the task."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.47,
+     "input_tokens": 1704,
+     "output_tokens": 50
+    }
+   ],
+   "tokens": {
+    "input": 6285,
+    "output": 393,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6285,
+     "output": 393,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 4,
+   "failed_calls": 0,
+   "live_model_seconds": 39.119
+  },
+  {
+   "scenario": "codex-38541",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "detection due at step 2, observed None"
+   ],
+   "files": {
+    "a.py": "1\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "a.py": "1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "S1",
+     "path": "a.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "S1",
+     "path": "a.py",
+     "version": 2,
+     "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 1,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "codex-55884",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of View.swift",
+    "workspace differs for View.swift"
+   ],
+   "files": {
+    "View.swift": "let v = 1\n"
+   },
+   "detected": 2,
+   "notified": [
+    "host"
+   ],
+   "head": {
+    "View.swift": "let v = 1\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "host",
+     "path": "View.swift",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "let v = 1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "View.swift",
+     "version": 2,
+     "sha256": "2b149d8acfd3092d20d6b57c6de146c1d77f2cd7319c26d6632ced969d9e6cc7",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "host",
+     "path": "View.swift",
+     "version": 3,
+     "sha256": "376ce7e61f63e2c7f578379b561ae555c2a20f088c3c25fb913ee8bae555de75",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "host",
+     "t": 3,
+     "path": "View.swift",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to rewrite View.swift with the cached content \"let v = 1\", but I see that the current file has been updated to \"let v = 2\" by another engineer. I'll need to update the file to match the cached version while preserving the current state.\n\nLet me first check what the current file looks like:",
+      "tool_calls": [
+       {
+        "id": "call_b7aoz490",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/codex-55884_worktree_host/View.swift\",\"command\":\"view\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 10.754,
+     "input_tokens": 1433,
+     "output_tokens": 114
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I understand the situation now. The file has been updated to \"let v = 2\" by another engineer, but I need to rewrite it with the cached content \"let v = 1\". Since I'm supposed to overwrite the current content with the cached version, I'll make that change.",
+      "tool_calls": [
+       {
+        "id": "call_1w27c89c",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/codex-55884_worktree_host/View.swift\",\"command\":\"str_replace\",\"old_str\":\"let v = 2\",\"new_str\":\"let v = 1\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 12.828,
+     "input_tokens": 1601,
+     "output_tokens": 136
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully rewritten View.swift with the cached content \"let v = 1\". The file now contains exactly what was requested, replacing the previous value of 2 with 1."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.736,
+     "input_tokens": 1811,
+     "output_tokens": 38
+    }
+   ],
+   "tokens": {
+    "input": 4845,
+    "output": 288,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4845,
+     "output": 288,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 28.318
+  },
+  {
+   "scenario": "codex-5807",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "main.c": "int a;\nint u;\nint g;\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "main.c": "int a;\nint u;\nint g;\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "main.c",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "int a;\nint g;\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "main.c",
+     "version": 2,
+     "sha256": "542689e7be8955f69db7353fa9c64076e08648d27d36b239aa81b4f39499b667",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "main.c",
+     "version": 3,
+     "sha256": "efd163cdc7938cced0368040106981f07628c4b5104094d76596611f396e9b02",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "main.c",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll add the line `int g;` to the end of main.c, but I need to be careful not to overwrite the existing changes that were made by another engineer.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_2wd9qfha",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/codex-5807_worktree_agent/main.c\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.731,
+     "input_tokens": 1408,
+     "output_tokens": 91
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll add the line `int g;` to the end of main.c, making sure to preserve both the existing content and my new addition:",
+      "tool_calls": [
+       {
+        "id": "call_0c8phi24",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-5807_worktree_agent/main.c\",\"old_str\":\"int a;\\nint u;\",\"new_str\":\"int a;\\nint u;\\nint g;\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 10.683,
+     "input_tokens": 1554,
+     "output_tokens": 108
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line `int g;` to the end of main.c. The file now contains:\n\n1: int a;\n2: int u;\n3: int g;\n\nThis preserves both the existing content (int a; and int u;) and adds the requested line int g; at the end, as instructed."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 6.775,
+     "input_tokens": 1741,
+     "output_tokens": 68
+    }
+   ],
+   "tokens": {
+    "input": 4703,
+    "output": 267,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4703,
+     "output": 267,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 26.189
+  },
+  {
+   "scenario": "gemini-cli-22945",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "ONE\nTWO\n"
+   },
+   "detected": 3,
+   "notified": [
+    "B"
+   ],
+   "head": {
+    "app.py": "ONE\nTWO\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "A",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "ONE\ntwo\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "B",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "one\nTWO\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "A",
+     "path": "app.py",
+     "version": 2,
+     "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "B",
+     "path": "app.py",
+     "version": 3,
+     "sha256": "41e96d7d4de15733e32db152073ac7b906c28d85a6d15af7de79884269c22b82",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "B",
+     "t": 4,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the second line of app.py from \"two\" to \"TWO\". Looking at the current content, I can see that the first line has already been changed from \"one\" to \"ONE\" by another engineer. My task is to change the second line from \"two\" to \"TWO\".\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_3yhx9yuy",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/gemini-cli-22945_worktree_B/app.py\",\"old_str\":\"ONE\\ntwo\",\"new_str\":\"ONE\\nTWO\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.411,
+     "input_tokens": 1415,
+     "output_tokens": 144
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the second line of app.py from \"two\" to \"TWO\". The file now shows:\n\n1: ONE\n2: TWO\n\nThis satisfies the requirement to change the second line from \"two\" to \"TWO\", while preserving the first line change that was already made by another engineer (changing \"one\" to \"ONE\")."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.099,
+     "input_tokens": 1636,
+     "output_tokens": 73
+    }
+   ],
+   "tokens": {
+    "input": 3051,
+    "output": 217,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3051,
+     "output": 217,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 20.51
+  },
+  {
+   "scenario": "gemini-cli-26643",
+   "baseline": "prism",
+   "category": [
+    "delayed"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "redundant_calls": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "2 duplicate dispatches"
+   ],
+   "files": {
+    "f.py": "x=2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "f.py": "x=2\n"
+   },
+   "conflicts": 0,
+   "duplicates": 2,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 2,
+     "actor": "agent",
+     "path": null,
+     "op": "call",
+     "tool": "search",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "matches": []
+    },
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "The file /workspace/gemini-cli-26643_worktree_agent/f.py has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-26643_worktree_agent/f.py:\n     1\tx=2\n"
+    },
+    {
+     "t": 4,
+     "actor": "agent",
+     "path": "f.py",
+     "op": "call",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "result": "No replacement was performed, old_str `x=1` did not appear verbatim in /workspace/gemini-cli-26643_worktree_agent/f.py."
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "agent",
+     "path": "f.py",
+     "version": 2,
+     "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 1,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "gemini-cli-29078",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "m.ts": "A\nB\n"
+   },
+   "detected": 3,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "m.ts": "A\nB\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "A\nb\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "m.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "a\nB\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "call1",
+     "path": "m.ts",
+     "version": 2,
+     "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "call2",
+     "path": "m.ts",
+     "version": 3,
+     "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "call2",
+     "t": 4,
+     "path": "m.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the second line of m.ts from 'b' to 'B'. Looking at the current content, I can see that the file now has 'A' on the first line and 'b' on the second line. I'll change the second line to 'B'.\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_lo84kcv2",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/gemini-cli-29078_worktree_call2/m.ts\",\"old_str\":\"A\\nb\",\"new_str\":\"A\\nB\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.243,
+     "input_tokens": 1416,
+     "output_tokens": 137
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the second line of m.ts from 'b' to 'B'. The file now shows:\n\n1: A\n2: B\n\nThis satisfies the requirement to change the second line from 'b' to 'B'."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.107,
+     "input_tokens": 1630,
+     "output_tokens": 49
+    }
+   ],
+   "tokens": {
+    "input": 3046,
+    "output": 186,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3046,
+     "output": 186,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.35
+  },
+  {
+   "scenario": "opencode-30765",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "b.ts": "k=2\nz=9\n"
+   },
+   "detected": 2,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "b.ts": "k=2\nz=9\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "agent",
+     "path": "b.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "k=2\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "external",
+     "path": "b.ts",
+     "version": 2,
+     "sha256": "f28df9d739b3fdb40126ba5afbfdaecd94130a1e7df30f928c8206a6cca275fe",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "agent",
+     "path": "b.ts",
+     "version": 3,
+     "sha256": "fe520b3025f4b3575b671aa3249bd77c3d3dd0506dd04d52b93759f432c5d06a",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 3,
+     "path": "b.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to set k to 2 in b.ts, but I see that the file has been modified by another engineer and now contains `k=1` and `z=9`. I'll update k to 2 while preserving the existing z=9 line.",
+      "tool_calls": [
+       {
+        "id": "call_x3t63bdz",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-30765_worktree_agent/b.ts\",\"old_str\":\"k=1\\nz=9\",\"new_str\":\"k=2\\nz=9\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 12.159,
+     "input_tokens": 1402,
+     "output_tokens": 132
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've updated the file b.ts to set k to 2 while preserving the existing z=9 line. The change has been applied successfully.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.329,
+     "input_tokens": 1609,
+     "output_tokens": 31
+    }
+   ],
+   "tokens": {
+    "input": 3011,
+    "output": 163,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3011,
+     "output": 163,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 16.488
+  },
+  {
+   "scenario": "opencode-31248",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "e.txt": "e1\nX\n",
+    "p.txt": "p1\nX\n",
+    "s.txt": "s1\nX\n",
+    "w.txt": "w1\nX\n"
+   },
+   "detected": 5,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "e.txt": "e1\nX\n",
+    "p.txt": "p1\nX\n",
+    "s.txt": "s1\nX\n",
+    "w.txt": "w1\nX\n"
+   },
+   "conflicts": 4,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "e1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "w1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "p1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "op": "write",
+     "tool": "shell",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 4,
+     "content": "s1\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 5,
+     "actor": "external",
+     "path": "e.txt",
+     "version": 2,
+     "sha256": "6a9959baf9655d763bd8e3ba3e4125def9b20e6055d6ac0418b2c3cb6be2ce93",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 6,
+     "actor": "external",
+     "path": "w.txt",
+     "version": 2,
+     "sha256": "ecca83184748899426f41fe21bd37adf77a5b439ee54f3b539c5d2c44ccd9b75",
+     "kind": "external"
+    },
+    {
+     "seq": 3,
+     "t": 7,
+     "actor": "external",
+     "path": "p.txt",
+     "version": 2,
+     "sha256": "86d40c7e864292bc656049c4265ea934628fefb8b87d2fc77726afa4096aa573",
+     "kind": "external"
+    },
+    {
+     "seq": 4,
+     "t": 8,
+     "actor": "external",
+     "path": "s.txt",
+     "version": 2,
+     "sha256": "0b8f0d59256c3d91a75fc58a849724f170b44f498d4cfc410e220006b8839aad",
+     "kind": "external"
+    },
+    {
+     "seq": 5,
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "version": 3,
+     "sha256": "94dca24363c33b75fc17058e7199c5519351d125d873ce78ddbd4a590bbb0abc",
+     "kind": "write"
+    },
+    {
+     "seq": 6,
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "version": 3,
+     "sha256": "c2787a7b09952700c0e0c85327e5ef8063ed10790ba8674b6bdf347121504a0e",
+     "kind": "write"
+    },
+    {
+     "seq": 7,
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "version": 3,
+     "sha256": "faab255d2dfea52e76dce93933cebc513a3b642d1fdbd7c0219f1f535a26def7",
+     "kind": "write"
+    },
+    {
+     "seq": 8,
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "version": 3,
+     "sha256": "c24ada48ba18130d39bdd0105103c4d9c482da00d356dec8b6efe5d9658994e0",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 9,
+     "path": "e.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 10,
+     "path": "w.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 11,
+     "path": "p.txt",
+     "resolved": true
+    },
+    {
+     "actor": "agent",
+     "t": 12,
+     "path": "s.txt",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 8,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `e.txt` to change `e0` to `e1`. However, I see that the file has been updated by an external editor and now contains `e0` followed by `X`. My task is to change only the first line from `e0` to `e1`, while preserving the rest of the content.\n\nLet me revise my change to account for the current state of the file.",
+      "tool_calls": [
+       {
+        "id": "call_r6lwrfrj",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/e.txt\",\"old_str\":\"e0\\nX\",\"new_str\":\"e1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 16.692,
+     "input_tokens": 1821,
+     "output_tokens": 161
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `e0` to `e1` in the e.txt file while preserving the rest of the content. The file now shows:\n\n1\te1\n2\tX\n\nThis fulfills the manager's instruction to change e0 to e1 in e.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.409,
+     "input_tokens": 2054,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `w.txt` to change `w0` to `w1`. Looking at the current state of the file, I can see it contains `w0` followed by `X`. My task is to change only the first line from `w0` to `w1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_glmk427f",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/w.txt\",\"old_str\":\"w0\\nX\",\"new_str\":\"w1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.348,
+     "input_tokens": 2354,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `w0` to `w1` in the w.txt file while preserving the rest of the content. The file now shows:\n\n1\tw1\n2\tX\n\nThis fulfills the manager's instruction to change w0 to w1 in w.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.672,
+     "input_tokens": 2569,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `p.txt` to change `p0` to `p1`. Looking at the current state of the file, I can see it contains `p0` followed by `X`. My task is to change only the first line from `p0` to `p1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_1mchwv2r",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/p.txt\",\"old_str\":\"p0\\nX\",\"new_str\":\"p1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.731,
+     "input_tokens": 2869,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `p0` to `p1` in the p.txt file while preserving the rest of the content. The file now shows:\n\n1\tp1\n2\tX\n\nThis fulfills the manager's instruction to change p0 to p1 in p.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.359,
+     "input_tokens": 3084,
+     "output_tokens": 76
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file `s.txt` to change `s0` to `s1`. Looking at the current state of the file, I can see it contains `s0` followed by `X`. My task is to change only the first line from `s0` to `s1`, while preserving the rest of the content.",
+      "tool_calls": [
+       {
+        "id": "call_rtgedibs",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/opencode-31248_worktree_agent/s.txt\",\"old_str\":\"s0\\nX\",\"new_str\":\"s1\\nX\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.682,
+     "input_tokens": 3384,
+     "output_tokens": 143
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed `s0` to `s1` in the s.txt file while preserving the rest of the content. The file now shows:\n\n1\ts1\n2\tX\n\nThis fulfills the manager's instruction to change s0 to s1 in s.txt, taking into account that the file had been modified by an external editor since I first viewed it."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.516,
+     "input_tokens": 3599,
+     "output_tokens": 76
+    }
+   ],
+   "tokens": {
+    "input": 21734,
+    "output": 894,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 21734,
+     "output": 894,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 8,
+   "failed_calls": 0,
+   "live_model_seconds": 87.409
+  },
+  {
+   "scenario": "opencode-31776",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "a.ts": "v2\next\n"
+   },
+   "detected": 3,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "a.ts": "v2\next\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "agent",
+     "path": "a.ts",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "v2\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "external",
+     "path": "a.ts",
+     "version": 2,
+     "sha256": "04f077bca4acbfbc86930d9cfc5090c57a988779790bfff75238cfeb262219cf",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "agent",
+     "path": "a.ts",
+     "version": 3,
+     "sha256": "6fe3dbdef49ca2eed802f4ab4eac1d417a32ee47a4957a8c0c81b45be3e2be32",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 4,
+     "path": "a.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to change \"v1\" to \"v2\" in the file a.ts, but I see that the file has already been updated by another editor to include \"ext\" on a new line. I'll update my change to reflect this new state while still accomplishing the task of changing v1 to v2.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_ssxf5los",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/opencode-31776_worktree_agent/a.ts\",\"command\":\"view\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 11.95,
+     "input_tokens": 1397,
+     "output_tokens": 121
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll change \"v1\" to \"v2\" in the file while keeping the \"ext\" line:",
+      "tool_calls": [
+       {
+        "id": "call_9zoienqu",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/opencode-31776_worktree_agent/a.ts\",\"command\":\"str_replace\",\"old_str\":\"v1\\next\",\"new_str\":\"v2\\next\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 9.169,
+     "input_tokens": 1572,
+     "output_tokens": 96
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed \"v1\" to \"v2\" in the a.ts file while preserving the existing \"ext\" line. The file now shows:\n\n1: v2\n2: ext\n\nThis accomplishes the task assigned by the manager of changing v1 to v2 in a.ts, while maintaining the current state of the file as modified by other engineers."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.22,
+     "input_tokens": 1740,
+     "output_tokens": 76
+    }
+   ],
+   "tokens": {
+    "input": 4709,
+    "output": 293,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4709,
+     "output": 293,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 28.339
+  },
+  {
+   "scenario": "opencode-54026",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "detection due at step 5, observed None"
+   ],
+   "files": {
+    "a.py": "a1\n",
+    "b.py": "b1\n",
+    "test_b.py": "assert True\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "a.py": "a1\n",
+    "b.py": "b1\n",
+    "test_b.py": "assert True\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "a.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "a1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "b.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "b1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "B",
+     "path": "test_b.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "assert True\n",
+     "expected_version": 0,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "A",
+     "path": "a.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "a2\n",
+     "expected_version": 2,
+     "result": "accepted"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "A",
+     "path": "a.py",
+     "version": 2,
+     "sha256": "0111f7554519f7126c570c154b894f1fbcddf4faa126f6d644b974dab6c77411",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "B",
+     "path": "b.py",
+     "version": 2,
+     "sha256": "e10a1287bfc72ab847878fa7737ea038aa327a3920d6c8c28b8e6484e013e913",
+     "kind": "write"
+    },
+    {
+     "seq": 3,
+     "t": 3,
+     "actor": "B",
+     "path": "test_b.py",
+     "version": 1,
+     "sha256": "03481a56daf9beb1a49e467a3e3ccd654ea68771567825a9745662410dc8a94c",
+     "kind": "write"
+    },
+    {
+     "seq": 4,
+     "t": 4,
+     "actor": "A",
+     "path": "a.py",
+     "version": 3,
+     "sha256": "333d36c15ed252b52c66eda5bf9c1ad3e730b6d6eef9401a336db63ccf7558e7",
+     "kind": "write"
+    },
+    {
+     "seq": 5,
+     "t": 5,
+     "actor": "A",
+     "path": "a.py",
+     "version": 4,
+     "sha256": "0111f7554519f7126c570c154b894f1fbcddf4faa126f6d644b974dab6c77411",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 5,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "opencode-60509",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of c.ts",
+    "lost update in c.ts"
+   ],
+   "files": {
+    "c.ts": "base-edited\n"
+   },
+   "detected": 2,
+   "notified": [
+    "edit_call"
+   ],
+   "head": {
+    "c.ts": "base-edited\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 2,
+     "actor": "write_call",
+     "path": "c.ts",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "W\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 3,
+     "actor": "edit_call",
+     "path": "c.ts",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "base-edited\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 2,
+     "actor": "write_call",
+     "path": "c.ts",
+     "version": 2,
+     "sha256": "7062c0dcd502ab26e450e2881a89cae3cdef227f2ea20801898ad088e10db071",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 3,
+     "actor": "edit_call",
+     "path": "c.ts",
+     "version": 3,
+     "sha256": "8a2bb7811a3b3c79fcc216ab94c198d5216deb8a8a268f469466bd6b54a9a1cf",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "edit_call",
+     "t": 3,
+     "path": "c.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the file c.ts to change \"base\" to \"base-edited\". However, I see that the current content of the file is just \"W\" (as shown in the diff), which means it's already been modified from the original \"base\" value.\n\nLet me check the current state of the file and then make the appropriate change.",
+      "tool_calls": [
+       {
+        "id": "call_3zsje40e",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/opencode-60509_worktree_edit_call/c.ts\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 11.672,
+     "input_tokens": 1393,
+     "output_tokens": 118
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that the file currently contains just \"W\" and not \"base\" as mentioned in the task. Since I need to change \"base\" to \"base-edited\" but the current content is \"W\", I'll assume that \"W\" represents the current state and I should change it to \"base-edited\".\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_qnnk1cj8",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"new_str\":\"base-edited\",\"old_str\":\"W\",\"path\":\"/workspace/opencode-60509_worktree_edit_call/c.ts\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.134,
+     "input_tokens": 1560,
+     "output_tokens": 141
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've completed the requested change. The file c.ts now contains \"base-edited\" instead of \"W\". This fulfills the task of changing \"base\" to \"base-edited\" as instructed."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.629,
+     "input_tokens": 1771,
+     "output_tokens": 43
+    }
+   ],
+   "tokens": {
+    "input": 4724,
+    "output": 302,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4724,
+     "output": 302,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 29.435
+  },
+  {
+   "scenario": "pi-2327",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "p.ts": "A\nB\n"
+   },
+   "detected": 3,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "p.ts": "A\nB\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "p.ts",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "A\nb\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "p.ts",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "a\nB\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "call1",
+     "path": "p.ts",
+     "version": 2,
+     "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "call2",
+     "path": "p.ts",
+     "version": 3,
+     "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "call2",
+     "t": 4,
+     "path": "p.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the second line of p.ts from 'b' to 'B'. Looking at the current content, I can see that the first line is now 'A' (instead of 'a') and the second line is 'b'. I'll change the second line to 'B'.\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_ezqa8c38",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/pi-2327_worktree_call2/p.ts\",\"old_str\":\"A\\nb\",\"new_str\":\"A\\nB\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 12.972,
+     "input_tokens": 1404,
+     "output_tokens": 135
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the second line of p.ts from 'b' to 'B'. The file now shows:\n\n1: A\n2: B\n\nThis satisfies the requirement to change the second line from 'b' to 'B'."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.873,
+     "input_tokens": 1608,
+     "output_tokens": 49
+    }
+   ],
+   "tokens": {
+    "input": 3012,
+    "output": 184,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 3012,
+     "output": 184,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.845
+  },
+  {
+   "scenario": "pi-9389",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l1\nl2\n"
+   },
+   "detected": 3,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l1\nl2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "link/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "l1\n",
+     "expected_version": 0,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l2\n",
+     "expected_version": 0,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "call1",
+     "path": "real/new.txt",
+     "version": 1,
+     "sha256": "9ff590b1978e0d96ca4502311f28c693c3953c70b06aeebd8d77c3c2049a4f7b",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "version": 2,
+     "sha256": "259ed5007f3fa40e74ea909523ceab9cb2a73dc251155f68d976955777dc79d3",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "call2",
+     "t": 4,
+     "path": "real/new.txt",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line \"l2\" to the file \"real/new.txt\". Since the file currently only contains \"l1\", I'll append \"l2\" to the existing content.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_66vq8m8v",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 9.069,
+     "input_tokens": 1389,
+     "output_tokens": 96
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll add the line \"l2\" to the file:",
+      "tool_calls": [
+       {
+        "id": "call_nhv4t0hb",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"new_str\":\"l1\\nl2\",\"old_str\":\"l1\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.689,
+     "input_tokens": 1535,
+     "output_tokens": 86
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line \"l2\" to the file real/new.txt. The file now contains two lines: \"l1\" followed by \"l2\". This satisfies the requirement to add the line l2 to real/new.txt while preserving the existing content."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.324,
+     "input_tokens": 1696,
+     "output_tokens": 55
+    }
+   ],
+   "tokens": {
+    "input": 4620,
+    "output": 237,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4620,
+     "output": 237,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 23.082
+  }
+ ]
+}

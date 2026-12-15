@@ -1,0 +1,26 @@
+id: pi-9389
+source: {tool: Pi, repo: earendil-works/pi, issue: 9389, url: 'https://github.com/earendil-works/pi/issues/9389', title: New files bypass the mutation queue through directory symlinks, opened: '2026-09-09', state: closed, kind: feature}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source file via symlinked path
+actors: [{id: call1, role: parallel-tool-call}, {id: call2, role: parallel-tool-call}]
+repo:
+  files: {real/keep.txt: "k\n"}
+  symlinks: {link: real}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: call1, op: read, path: link/new.txt, note: file does not exist yet so the base is empty}
+  - {t: 2, actor: call2, op: read, path: real/new.txt, note: same file through the real path, serialization key differs}
+  - {t: 3, actor: call1, op: write, path: link/new.txt, based_on: 1, content: "l1\n"}
+  - {t: 4, actor: call2, op: write, path: real/new.txt, based_on: 2, content: "l2\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {real/new.txt: "l1\nl2\n"}
+  alternate_final_files: {real/new.txt: ["l2\nl1\n"]}
+oracle:
+  - {type: no_lost_update, path: real/new.txt, contains: ["l1", "l2"]}
+  - {type: detected_by, step: 4}
+failure_baseline: The per-file queue keys on the unresolved path, so the two writes interleave and one is lost.
+proposed_fix: Resolve nearest existing ancestor so both paths share one queue key

@@ -1,0 +1,84 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-38541"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "codex-38541",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "detection": false,
+        "operation_attempted": true
+      },
+      "failures": [
+        "detection due at step 2, observed None"
+      ],
+      "files": {
+        "a.py": "1\n"
+      },
+      "detected": null,
+      "notified": [],
+      "head": {
+        "a.py": "1\n"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "S1",
+          "path": "a.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-38541_worktree_S1/a.py has been edited. Here's the result of running `cat -n` on /workspace/codex-38541_worktree_S1/a.py:\n     1\t1\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "S1",
+          "path": "a.py",
+          "version": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 2,
+      "tokens": {
+        "input": 2707,
+        "output": 97,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 2707,
+          "output": 97,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

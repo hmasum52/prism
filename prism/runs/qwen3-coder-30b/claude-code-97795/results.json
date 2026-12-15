@@ -1,0 +1,200 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-97795"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "0/0",
+   "merge": "1/1",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 2772,
+    "output": 186,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2772,
+     "output": 186,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.306
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-97795",
+   "baseline": "prism",
+   "category": [
+    "merge"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "lib.py": "A\nB\n"
+   },
+   "detected": 2,
+   "notified": [
+    "L1",
+    "L2"
+   ],
+   "head": {
+    "lib.py": "A\nB\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "L1",
+     "path": "lib.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "A\nb\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "L2",
+     "path": "lib.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "a\nB\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "L1",
+     "path": "lib.py",
+     "version": 2,
+     "sha256": "7fb70b2c8e53af12ab5a1631e86294849c1b682d9cac55e8ca78b22da8dfb3fb",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "L2",
+     "path": "lib.py",
+     "version": 3,
+     "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "L2",
+     "t": 2,
+     "path": "lib.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to change the second line of lib.py from \"b\" to \"B\". Looking at the current content, I can see that the file now has \"A\" as the first line and \"b\" as the second line. I need to modify the second line to be \"B\".\n\nLet me make this change:",
+      "tool_calls": [
+       {
+        "id": "call_8cdmi893",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"A\\nb\",\"new_str\":\"A\\nB\",\"path\":\"/workspace/claude-code-97795_worktree_L2/lib.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 13.193,
+     "input_tokens": 1278,
+     "output_tokens": 139
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the second line of lib.py from \"b\" to \"B\". The file now shows:\n\n1\tA\n2\tB\n\nThis satisfies the requirement to change the second line from \"b\" to \"B\"."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.113,
+     "input_tokens": 1494,
+     "output_tokens": 47
+    }
+   ],
+   "tokens": {
+    "input": 2772,
+    "output": 186,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 2772,
+     "output": 186,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 18.306
+  }
+ ]
+}

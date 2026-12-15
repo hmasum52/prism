@@ -1,0 +1,263 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "codex-37226"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "1/1",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 6285,
+    "output": 393,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6285,
+     "output": 393,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 4,
+   "failed_calls": 0,
+   "live_model_seconds": 39.119
+  }
+ },
+ "rows": [
+  {
+   "scenario": "codex-37226",
+   "baseline": "prism",
+   "category": [
+    "stale",
+    "merge"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "svc.py": "M1\nF2\nS3\n"
+   },
+   "detected": 4,
+   "notified": [
+    "main",
+    "sub"
+   ],
+   "head": {
+    "svc.py": "M1\nF2\nS3\n"
+   },
+   "conflicts": 2,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l1\nF2\nl3\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "l1\nl2\nS3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "M1\nl2\nl3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "version": 2,
+     "sha256": "505cda0188dc90d6a602ec7812646d677d67554f8fd67b98130fc728ee6ac638",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "version": 3,
+     "sha256": "03f1c5367849617408de7ea71894fb12cc02c29432be6d3919d0c83575c810fc",
+     "kind": "write"
+    },
+    {
+     "seq": 3,
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "version": 4,
+     "sha256": "6be22b8753a0bb3e786cda6dc875758bd814299b366e0734e34c64017a10e37a",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "sub",
+     "t": 5,
+     "path": "svc.py",
+     "resolved": true
+    },
+    {
+     "actor": "main",
+     "t": 6,
+     "path": "svc.py",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 4,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to modify the third line of svc.py from \"l3\" to \"S3\", but I see that the file has already been changed by another engineer, and now the third line is \"l3\" in the current version (v2). Let me make the requested change on top of the current content.",
+      "tool_calls": [
+       {
+        "id": "call_5fs0uibv",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226_worktree_sub/svc.py\",\"old_str\":\"l1\\nF2\\nl3\",\"new_str\":\"l1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.331,
+     "input_tokens": 1438,
+     "output_tokens": 147
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the third line of svc.py from \"l3\" to \"S3\". The file now shows:\n\n1. l1\n2. F2\n3. S3\n\nThis satisfies the requirement specified in the task."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.208,
+     "input_tokens": 1668,
+     "output_tokens": 50
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll change the first line of svc.py from l1 to M1, taking into account the current state of the file which has been modified by others.\n\nLooking at the current content:\nl1\nF2\nS3\n\nI need to change the first line from \"l1\" to \"M1\".",
+      "tool_calls": [
+       {
+        "id": "call_ozvvx36w",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226_worktree_main/svc.py\",\"old_str\":\"l1\\nF2\\nS3\",\"new_str\":\"M1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 14.11,
+     "input_tokens": 1475,
+     "output_tokens": 146
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the first line of svc.py from \"l1\" to \"M1\". The file now shows:\n\n1. M1\n2. F2\n3. S3\n\nThis meets the requirement specified in the task."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.47,
+     "input_tokens": 1704,
+     "output_tokens": 50
+    }
+   ],
+   "tokens": {
+    "input": 6285,
+    "output": 393,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 6285,
+     "output": 393,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 4,
+   "failed_calls": 0,
+   "live_model_seconds": 39.119
+  }
+ ]
+}

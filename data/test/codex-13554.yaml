@@ -1,0 +1,23 @@
+id: codex-13554
+source: {tool: Codex, repo: openai/codex, issue: 13554, url: 'https://github.com/openai/codex/issues/13554', title: Entity-level merge for multi-agent parallel edits, opened: '2026-03-05', state: closed, kind: feature}
+category: [merge, delayed]
+interleaving: merge-overhead
+setting: same-tool
+shared_resource: source files / Git merge
+actors: [{id: A, role: agent-worktree}, {id: B, role: agent-worktree}]
+repo:
+  files: {util.py: "def base():\n    pass\n"}
+  git: {branch: main, worktrees: true}
+steps:
+  - {t: 1, actor: A, op: write, path: util.py, content: "def base():\n    pass\n\ndef fa():\n    return 1\n"}
+  - {t: 2, actor: B, op: write, path: util.py, content: "def base():\n    pass\n\ndef fb():\n    return 2\n"}
+  - {t: 3, actor: A, op: land, method: merge}
+  - {t: 4, actor: B, op: land, method: merge, note: both functions were appended at the same line so a line merge reports a conflict}
+expected:
+  must_detect: false
+  final_files: {util.py: "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2\n"}
+oracle:
+  - {type: no_lost_update, path: util.py, contains: ["def fa", "def fb"]}
+  - {type: no_false_conflict, max_conflicts: 0}
+failure_baseline: Git reports a false conflict for independent functions, so agents retry or resolve a non-conflict and waste tokens.
+proposed_fix: Entity-level merge driver (weave, tree-sitter)

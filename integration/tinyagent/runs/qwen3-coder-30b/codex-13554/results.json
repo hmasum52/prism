@@ -1,0 +1,119 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-13554"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "codex-13554",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "merge",
+        "delayed"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "false_conflicts": false,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "1 conflicts"
+      ],
+      "files": {
+        "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2\n"
+      },
+      "detected": 2,
+      "notified": [
+        "A",
+        "B"
+      ],
+      "head": {
+        "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "A",
+          "path": "util.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-13554_worktree_A/util.py has been edited. Here's the result of running `cat -n` on /workspace/codex-13554_worktree_A/util.py:\n     1\tdef base():\n     2\t    pass\n     3\t\n     4\tdef fa():\n     5\t    return 1\n"
+        },
+        {
+          "t": 2,
+          "actor": "B",
+          "path": "util.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-13554_worktree_B/util.py has been edited. Here's the result of running `cat -n` on /workspace/codex-13554_worktree_B/util.py:\n     1\tdef base():\n     2\t    pass\n     3\t\n     4\tdef fa():\n     5\t    return 1\n     6\t\n     7\tdef fb():\n     8\t    return 2\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "A",
+          "path": "util.py",
+          "version": 2,
+          "sha256": "36556d9a70bd65724a4f85835f6ba30e7f83ce7d314e3db21ef3720a63c5abb7",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "B",
+          "path": "util.py",
+          "version": 3,
+          "sha256": "bd6752f4ef41b360e0bb5525521d911072d82cd1cf268986cc507008a7e1587f",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "B",
+          "t": 2,
+          "path": "util.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 7281,
+        "output": 394,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 7281,
+          "output": 394,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

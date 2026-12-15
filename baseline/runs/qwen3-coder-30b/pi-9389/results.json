@@ -1,0 +1,363 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "pi-9389"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4464,
+    "output": 353,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4464,
+     "output": 353,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.443
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "pi-9389",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l2\nl1\n"
+   },
+   "detected": 4,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l2\nl1\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "link/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "l1\n"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "l2\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "call1",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "call2",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "real/new.txt"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "call2",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to resolve the merge conflict in `real/new.txt`. Let me first check the content of this file to see the conflict markers.",
+      "tool_calls": [
+       {
+        "id": "call_36v0p4q0",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.929,
+     "input_tokens": 1296,
+     "output_tokens": 73
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict in the file. The file has two versions - one with \"l2\" (from my changes) and one with \"l1\" (from main). According to the instructions, I need to add \"l2\" to real/new.txt, but I should integrate both versions properly.\n\nLooking at the conflict markers:\n-<<<<<<< HEAD\n l2\n =======\n l1\n >>>>>>> main\n\nSince the instruction is to \"Add the line l2 to real/new.txt\", and my change was to add \"l2\", I should keep both lines. Let me resolve this by keeping both lines in the file.",
+      "tool_calls": [
+       {
+        "id": "call_fn6acy5l",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\nl2\\n=======\\nl1\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\",\"new_str\":\"l2\\nl1\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.905,
+     "input_tokens": 1441,
+     "output_tokens": 211
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've resolved the merge conflict in `real/new.txt` by keeping both lines \"l2\" and \"l1\" as requested. The file now contains both the line that was added (l2) and the existing line from main (l1). This integrates both changes properly without deleting any code from main that other engineers wrote."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.609,
+     "input_tokens": 1727,
+     "output_tokens": 69
+    }
+   ],
+   "tokens": {
+    "input": 4464,
+    "output": 353,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4464,
+     "output": 353,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.443
+  },
+  {
+   "scenario": "pi-9389",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of real/new.txt",
+    "detection due at step 4, observed None",
+    "lost update in real/new.txt"
+   ],
+   "files": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l2\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "real/keep.txt": "k\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "link/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "l1\n",
+     "expected_version": 0,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l2\n",
+     "expected_version": 0,
+     "result": "accepted"
+    }
+   ],
+   "repairs": [],
+   "integrations": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

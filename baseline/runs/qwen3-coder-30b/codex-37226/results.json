@@ -1,0 +1,508 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "codex-37226"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/1",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4620,
+    "output": 355,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4620,
+     "output": 355,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.48
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "1/1",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 10455,
+    "output": 474,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 10455,
+     "output": 474,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 5,
+   "failed_calls": 0,
+   "live_model_seconds": 12.396
+  }
+ },
+ "rows": [
+  {
+   "scenario": "codex-37226",
+   "baseline": "caid",
+   "category": [
+    "stale",
+    "merge"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of svc.py"
+   ],
+   "files": {
+    "svc.py": "M1\nl2\nS3\nF2\nl3\n"
+   },
+   "detected": 5,
+   "notified": [
+    "sub"
+   ],
+   "head": {
+    "svc.py": "M1\nl2\nS3\nF2\nl3\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "l1\nF2\nl3\n"
+    },
+    {
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "result": "worktree write",
+     "content": "l1\nl2\nS3\n"
+    },
+    {
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "M1\nl2\nl3\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "fork",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "sub",
+     "t": 5,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "svc.py"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    },
+    {
+     "actor": "main",
+     "t": 6,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 5,
+     "actor": "sub",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to resolve the merge conflict in svc.py. Let me first check the current state of the file to see the conflict markers.",
+      "tool_calls": [
+       {
+        "id": "call_vuvkwppa",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/codex-37226_worktree_sub/svc.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.976,
+     "input_tokens": 1327,
+     "output_tokens": 73
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict in svc.py. The file has conflict markers that need to be resolved. Based on the conflict, I need to merge both versions properly:\n\n- From HEAD (my changes): l2 and S3\n- From main: F2 and l3\n\nLooking at the original task, I was supposed to change line 3 from \"l3\" to \"S3\". However, there's a conflict with what was in main. I need to integrate both changes properly.\n\nLet me resolve this by keeping all the relevant lines in the correct order:",
+      "tool_calls": [
+       {
+        "id": "call_fz01ehyk",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"old_str\":\"l1\\n\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\nl2\\nS3\\n=======\\nF2\\nl3\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"new_str\":\"l1\\nl2\\nS3\\nF2\\nl3\",\"path\":\"/workspace/codex-37226_worktree_sub/svc.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.965,
+     "input_tokens": 1491,
+     "output_tokens": 216
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in svc.py has been resolved. I've integrated both the changes from my work (changing line 3 from \"l3\" to \"S3\") and the changes from main (adding \"F2\" and \"l3\" lines). The file now contains all the relevant content in the correct order."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.539,
+     "input_tokens": 1802,
+     "output_tokens": 66
+    }
+   ],
+   "tokens": {
+    "input": 4620,
+    "output": 355,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4620,
+     "output": 355,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 7.48
+  },
+  {
+   "scenario": "codex-37226",
+   "baseline": "storm",
+   "category": [
+    "stale",
+    "merge"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "svc.py": "M1\nF2\nS3\n"
+   },
+   "detected": 5,
+   "notified": [
+    "main",
+    "sub"
+   ],
+   "head": {
+    "svc.py": "l1\nl2\nl3\n"
+   },
+   "conflicts": 2,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "fork",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l1\nF2\nl3\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 5,
+     "actor": "sub",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "l1\nl2\nS3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    },
+    {
+     "t": 6,
+     "actor": "main",
+     "path": "svc.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "M1\nl2\nl3\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "sub",
+     "t": 5,
+     "path": "svc.py",
+     "resolved": true
+    },
+    {
+     "actor": "main",
+     "t": 6,
+     "path": "svc.py",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 5,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that the file has been modified by another agent. The third line is still \"l3\" but the second line is now \"F2\". I need to change the third line from \"l3\" to \"S3\" in this updated version of the file.\n\nLet me make that change:",
+      "tool_calls": [
+       {
+        "id": "call_nebripjd",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226/svc.py\",\"old_str\":\"l1\\nF2\\nl3\",\"new_str\":\"l1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.849,
+     "input_tokens": 1942,
+     "output_tokens": 141
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the third line of svc.py from \"l3\" to \"S3\". The file now shows:\n\n1: l1\n2: F2  \n3: S3\n\nThis matches the requirement specified in the task."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.316,
+     "input_tokens": 2160,
+     "output_tokens": 50
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that the file has been modified by another agent. I need to view the current state of the file and then make the required change from \"l1\" to \"M1\" on the first line.\n\nLet me check the current content again:",
+      "tool_calls": [
+       {
+        "id": "call_i585bpit",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/codex-37226/svc.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 3.078,
+     "input_tokens": 1945,
+     "output_tokens": 94
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see the current state of the file. I need to change the first line from \"l1\" to \"M1\". Let me make that change now.\n\n# main: Change first line from l1 to M1",
+      "tool_calls": [
+       {
+        "id": "call_ho89lnm2",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/codex-37226/svc.py\",\"old_str\":\"l1\\nF2\\nS3\",\"new_str\":\"M1\\nF2\\nS3\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.578,
+     "input_tokens": 2103,
+     "output_tokens": 125
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed the first line of svc.py from \"l1\" to \"M1\" as requested. The file now shows:\n\n1. M1 (changed from l1)\n2. F2 (unchanged)\n3. S3 (unchanged)\n\nThis completes the task assigned by the manager."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.575,
+     "input_tokens": 2305,
+     "output_tokens": 64
+    }
+   ],
+   "tokens": {
+    "input": 10455,
+    "output": 474,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 10455,
+     "output": 474,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 5,
+   "failed_calls": 0,
+   "live_model_seconds": 12.396
+  }
+ ]
+}

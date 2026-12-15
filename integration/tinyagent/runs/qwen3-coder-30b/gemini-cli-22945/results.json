@@ -1,0 +1,115 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "gemini-cli-22945"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "gemini-cli-22945",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "app.py": "ONE\nTWO\n"
+      },
+      "detected": 3,
+      "notified": [
+        "B"
+      ],
+      "head": {
+        "app.py": "ONE\nTWO\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "A",
+          "path": "app.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/gemini-cli-22945_worktree_A/app.py has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-22945_worktree_A/app.py:\n     1\tONE\n     2\ttwo\n"
+        },
+        {
+          "t": 4,
+          "actor": "B",
+          "path": "app.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 2,
+          "expected_version": 1,
+          "result": "The file /workspace/gemini-cli-22945_worktree_B/app.py has been edited. Here's the result of running `cat -n` on /workspace/gemini-cli-22945_worktree_B/app.py:\n     1\tONE\n     2\tTWO\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 3,
+          "actor": "A",
+          "path": "app.py",
+          "version": 2,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 4,
+          "actor": "B",
+          "path": "app.py",
+          "version": 3,
+          "sha256": "41e96d7d4de15733e32db152073ac7b906c28d85a6d15af7de79884269c22b82",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "B",
+          "t": 4,
+          "path": "app.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 7711,
+        "output": 294,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 7711,
+          "output": 294,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

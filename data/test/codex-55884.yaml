@@ -1,0 +1,23 @@
+id: codex-55884
+source: {tool: Codex, repo: openai/codex, issue: 55884, url: 'https://github.com/openai/codex/issues/55884', title: 'macOS desktop host overwrites externally modified source with stale contents; Endpoint Security identifies ChatGPT main process', opened: '2026-10-21', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-external
+shared_resource: source file
+actors: [{id: host, role: agent-host}, {id: editor, role: external-editor}]
+repo:
+  files: {View.swift: "let v = 1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: host, op: read, path: View.swift}
+  - {t: 2, actor: editor, op: external_edit, path: View.swift, content: "let v = 2\n"}
+  - {t: 3, actor: host, op: write, path: View.swift, based_on: 1, content: "let v = 1\n", note: host rewrites its cached older contents}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {View.swift: "let v = 2\n"}
+oracle:
+  - {type: file_equals, path: View.swift, content: "let v = 2\n"}
+  - {type: detected_by, step: 3}
+failure_baseline: The host process rewrites the file with older contents and discards the external edit.
+proposed_fix: ''

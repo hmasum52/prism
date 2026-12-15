@@ -1,0 +1,24 @@
+id: pi-2327
+source: {tool: Pi, repo: earendil-works/pi, issue: 2327, url: 'https://github.com/earendil-works/pi/issues/2327', title: Parallel edit tool calls on the same file overwrite each other, opened: '2026-03-18', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: source file
+actors: [{id: S1, role: session}, {id: S2, role: session}]
+repo:
+  files: {app.py: "TIMEOUT = 30\nPORT = 8000\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: S1, op: read, path: app.py}
+  - {t: 2, actor: S2, op: read, path: app.py}
+  - {t: 3, actor: S1, op: write, path: app.py, tool: edit, based_on: 1, content: "TIMEOUT = 60\nPORT = 8000\n"}
+  - {t: 4, actor: S2, op: write, path: app.py, tool: edit, based_on: 2, content: "TIMEOUT = 30\nPORT = 8080\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {app.py: "TIMEOUT = 60\nPORT = 8080\n"}
+oracle:
+  - {type: no_lost_update, path: app.py, contains: ["TIMEOUT = 60", "PORT = 8080"]}
+  - {type: detected_by, step: 4}
+failure_baseline: Both edits read the original and only the last writeFile survives.
+proposed_fix: Per-file lock to serialize edits (fixed by PR \#2351 withFileLock)

@@ -1,0 +1,119 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-13554"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "codex-13554",
+      "baseline": "prism-pi",
+      "category": [
+        "merge",
+        "delayed"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "false_conflicts": false,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "1 conflicts"
+      ],
+      "files": {
+        "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2"
+      },
+      "detected": 2,
+      "notified": [
+        "A",
+        "B"
+      ],
+      "head": {
+        "util.py": "def base():\n    pass\n\ndef fa():\n    return 1\n\ndef fb():\n    return 2"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "A",
+          "path": "util.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "Successfully wrote /workspace/codex-13554_worktree_A/util.py"
+        },
+        {
+          "t": 2,
+          "actor": "B",
+          "path": "util.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "Successfully wrote /workspace/codex-13554_worktree_B/util.py"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "A",
+          "path": "util.py",
+          "version": 2,
+          "sha256": "fb7ac5c9969dc5c97ed8e777560823940e6233dd3228f9cd667a533126e4e97b",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "B",
+          "path": "util.py",
+          "version": 3,
+          "sha256": "1d40633640432cd567f4f7b592bf33c7b38546bab835ee83e72864460106bc8b",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "B",
+          "t": 2,
+          "path": "util.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 11,
+      "tokens": {
+        "input": 19578,
+        "output": 759,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 19578,
+          "output": 759,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

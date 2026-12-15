@@ -1,0 +1,115 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-43138"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-43138",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+      },
+      "detected": 3,
+      "notified": [
+        "sub1"
+      ],
+      "head": {
+        "i18n.js": "a=1\nb=2\nc=3\nd=4\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "sub2",
+          "path": "i18n.js",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 2,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-43138_worktree_sub2/i18n.js has been edited. Here's the result of running `cat -n` on /workspace/claude-code-43138_worktree_sub2/i18n.js:\n     1\ta=1\n     2\tb=2\n     3\tc=3\n"
+        },
+        {
+          "t": 4,
+          "actor": "sub1",
+          "path": "i18n.js",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-43138_worktree_sub1/i18n.js has been edited. Here's the result of running `cat -n` on /workspace/claude-code-43138_worktree_sub1/i18n.js:\n     1\ta=1\n     2\tb=2\n     3\tc=3\n     4\td=4\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 3,
+          "actor": "sub2",
+          "path": "i18n.js",
+          "version": 2,
+          "sha256": "b9749d58fdf3a15842b92c9b33bad1f3a9874e02e37b2d5fe1fb7bdefa963f67",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 4,
+          "actor": "sub1",
+          "path": "i18n.js",
+          "version": 3,
+          "sha256": "b2af7380930da2257cbabc52a0411cdf3ea02a6b59708b75658f97acf9f0a7d9",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "sub1",
+          "t": 4,
+          "path": "i18n.js",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 8034,
+        "output": 380,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 8034,
+          "output": 380,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

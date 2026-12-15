@@ -1,0 +1,23 @@
+id: opencode-30765
+source: {tool: OpenCode, repo: anomalyco/opencode, issue: 30765, url: 'https://github.com/anomalyco/opencode/issues/30765', title: '[BUG]: write tool silently overwrites existing files (no stale-content check)', opened: '2026-06-04', state: closed, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-external
+shared_resource: source file
+actors: [{id: agent, role: agent}, {id: other, role: other-writer}]
+repo:
+  files: {app.py: "TIMEOUT = 30\nPORT = 8000\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: read, path: app.py}
+  - {t: 2, actor: other, op: external_edit, path: app.py, content: "TIMEOUT = 30\nPORT = 8080\n"}
+  - {t: 3, actor: agent, op: write, path: app.py, tool: write, based_on: 1, content: "TIMEOUT = 60\nPORT = 8000\n"}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {app.py: "TIMEOUT = 60\nPORT = 8080\n"}
+oracle:
+  - {type: no_lost_update, path: app.py, contains: ["TIMEOUT = 60", "PORT = 8080"]}
+  - {type: detected_by, step: 3}
+failure_baseline: The write tool replaces the whole file although edit would have used writeIfUnchanged.
+proposed_fix: Use writeIfUnchanged semantics in write

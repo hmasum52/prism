@@ -1,0 +1,166 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "opencode-54026"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "opencode-54026",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "detection": false,
+        "operation_attempted": true
+      },
+      "failures": [
+        "detection due at step 5, observed None"
+      ],
+      "files": {
+        "a.py": "a1\n",
+        "b.py": "b1\n",
+        "test_b.py": "assert True"
+      },
+      "detected": null,
+      "notified": [],
+      "head": {
+        "a.py": "a1\n",
+        "b.py": "b1\n",
+        "test_b.py": "assert True"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "A",
+          "path": "a.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-54026_worktree_A/a.py has been edited. Here's the result of running `cat -n` on /workspace/opencode-54026_worktree_A/a.py:\n     1\ta1\n"
+        },
+        {
+          "t": 2,
+          "actor": "B",
+          "path": "b.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-54026_worktree_B/b.py has been edited. Here's the result of running `cat -n` on /workspace/opencode-54026_worktree_B/b.py:\n     1\tb1\n"
+        },
+        {
+          "t": 3,
+          "actor": "B",
+          "path": "test_b.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 0,
+          "result": "Successfully wrote /workspace/opencode-54026_worktree_B/test_b.py"
+        },
+        {
+          "t": 4,
+          "actor": "A",
+          "path": "a.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 2,
+          "result": "The file /workspace/opencode-54026_worktree_A/a.py has been edited. Here's the result of running `cat -n` on /workspace/opencode-54026_worktree_A/a.py:\n     1\ta2\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "A",
+          "path": "a.py",
+          "version": 2,
+          "sha256": "0111f7554519f7126c570c154b894f1fbcddf4faa126f6d644b974dab6c77411",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "B",
+          "path": "b.py",
+          "version": 2,
+          "sha256": "e10a1287bfc72ab847878fa7737ea038aa327a3920d6c8c28b8e6484e013e913",
+          "kind": "write"
+        },
+        {
+          "seq": 3,
+          "t": 3,
+          "actor": "B",
+          "path": "test_b.py",
+          "version": 1,
+          "sha256": "e250660e1da089b037e60a96c29fdbababdc332f2a97228ea1256df8436bfbc8",
+          "kind": "write"
+        },
+        {
+          "seq": 4,
+          "t": 4,
+          "actor": "A",
+          "path": "a.py",
+          "version": 3,
+          "sha256": "333d36c15ed252b52c66eda5bf9c1ad3e730b6d6eef9401a336db63ccf7558e7",
+          "kind": "write"
+        },
+        {
+          "seq": 5,
+          "t": 5,
+          "actor": "A",
+          "path": "a.py",
+          "version": 4,
+          "sha256": "0111f7554519f7126c570c154b894f1fbcddf4faa126f6d644b974dab6c77411",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 5,
+      "unfinished": [],
+      "llm_calls": 8,
+      "tokens": {
+        "input": 13046,
+        "output": 405,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 13046,
+          "output": 405,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "opencode-60509"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "opencode-60509",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "unexpected final content of c.ts",
+        "lost update in c.ts"
+      ],
+      "files": {
+        "c.ts": "base-edited\n"
+      },
+      "detected": 2,
+      "notified": [
+        "edit_call"
+      ],
+      "head": {
+        "c.ts": "base-edited\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 2,
+          "actor": "write_call",
+          "path": "c.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-60509_worktree_write_call/c.ts has been edited. Here's the result of running `cat -n` on /workspace/opencode-60509_worktree_write_call/c.ts:\n     1\tW\n"
+        },
+        {
+          "t": 3,
+          "actor": "edit_call",
+          "path": "c.ts",
+          "op": "write",
+          "tool": "edit",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-60509_worktree_edit_call/c.ts has been edited. Here's the result of running `cat -n` on /workspace/opencode-60509_worktree_edit_call/c.ts:\n     1\tbase-edited\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "write_call",
+          "path": "c.ts",
+          "version": 2,
+          "sha256": "7062c0dcd502ab26e450e2881a89cae3cdef227f2ea20801898ad088e10db071",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "edit_call",
+          "path": "c.ts",
+          "version": 3,
+          "sha256": "8a2bb7811a3b3c79fcc216ab94c198d5216deb8a8a268f469466bd6b54a9a1cf",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "edit_call",
+          "t": 3,
+          "path": "c.ts",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 7371,
+        "output": 269,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 7371,
+          "output": 269,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

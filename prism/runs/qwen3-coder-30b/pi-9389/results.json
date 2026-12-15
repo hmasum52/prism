@@ -1,0 +1,222 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "pi-9389"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4620,
+    "output": 237,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4620,
+     "output": 237,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 23.082
+  }
+ },
+ "rows": [
+  {
+   "scenario": "pi-9389",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l1\nl2\n"
+   },
+   "detected": 3,
+   "notified": [
+    "call2"
+   ],
+   "head": {
+    "real/keep.txt": "k\n",
+    "real/new.txt": "l1\nl2\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "call1",
+     "path": "link/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "l1\n",
+     "expected_version": 0,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "l2\n",
+     "expected_version": 0,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "call1",
+     "path": "real/new.txt",
+     "version": 1,
+     "sha256": "9ff590b1978e0d96ca4502311f28c693c3953c70b06aeebd8d77c3c2049a4f7b",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "call2",
+     "path": "real/new.txt",
+     "version": 2,
+     "sha256": "259ed5007f3fa40e74ea909523ceab9cb2a73dc251155f68d976955777dc79d3",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "call2",
+     "t": 4,
+     "path": "real/new.txt",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 1,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to add the line \"l2\" to the file \"real/new.txt\". Since the file currently only contains \"l1\", I'll append \"l2\" to the existing content.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_66vq8m8v",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 9.069,
+     "input_tokens": 1389,
+     "output_tokens": 96
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll add the line \"l2\" to the file:",
+      "tool_calls": [
+       {
+        "id": "call_nhv4t0hb",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"new_str\":\"l1\\nl2\",\"old_str\":\"l1\",\"path\":\"/workspace/pi-9389_worktree_call2/real/new.txt\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 8.689,
+     "input_tokens": 1535,
+     "output_tokens": 86
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully added the line \"l2\" to the file real/new.txt. The file now contains two lines: \"l1\" followed by \"l2\". This satisfies the requirement to add the line l2 to real/new.txt while preserving the existing content."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 5.324,
+     "input_tokens": 1696,
+     "output_tokens": 55
+    }
+   ],
+   "tokens": {
+    "input": 4620,
+    "output": 237,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4620,
+     "output": 237,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 23.082
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "cline-7166"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "cline-7166",
+      "baseline": "prism-pi",
+      "category": [
+        "delayed"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "redundant_calls": true,
+        "operation_attempted": false
+      },
+      "failures": [
+        "scheduled operations were skipped",
+        "No accepted edit at steps [2]"
+      ],
+      "files": {
+        "g.ts": "x=2\n"
+      },
+      "detected": null,
+      "notified": [],
+      "head": {
+        "g.ts": "x=2\n"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "agent",
+          "path": "g.ts",
+          "op": "call",
+          "tool": "edit",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/cline-7166_worktree_agent/g.ts has been edited. Here's the result of running `cat -n` on /workspace/cline-7166_worktree_agent/g.ts:\n     1\tx=2\n"
+        },
+        {
+          "t": 2,
+          "actor": "agent",
+          "path": "g.ts",
+          "op": "call",
+          "tool": "edit",
+          "requested": true,
+          "dispatched": false,
+          "completed": false,
+          "suppressed": true,
+          "based_on": null,
+          "expected_version": 2
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "agent",
+          "path": "g.ts",
+          "version": 2,
+          "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 1,
+      "unfinished": [
+        2
+      ],
+      "llm_calls": 4,
+      "tokens": {
+        "input": 6566,
+        "output": 247,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 6566,
+          "output": 247,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

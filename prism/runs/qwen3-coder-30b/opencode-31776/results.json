@@ -1,0 +1,205 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "opencode-31776"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4709,
+    "output": 293,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4709,
+     "output": 293,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 28.339
+  }
+ },
+ "rows": [
+  {
+   "scenario": "opencode-31776",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "a.ts": "v2\next\n"
+   },
+   "detected": 3,
+   "notified": [
+    "agent"
+   ],
+   "head": {
+    "a.ts": "v2\next\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 4,
+     "actor": "agent",
+     "path": "a.ts",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "v2\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 3,
+     "actor": "external",
+     "path": "a.ts",
+     "version": 2,
+     "sha256": "04f077bca4acbfbc86930d9cfc5090c57a988779790bfff75238cfeb262219cf",
+     "kind": "external"
+    },
+    {
+     "seq": 2,
+     "t": 4,
+     "actor": "agent",
+     "path": "a.ts",
+     "version": 3,
+     "sha256": "6fe3dbdef49ca2eed802f4ab4eac1d417a32ee47a4957a8c0c81b45be3e2be32",
+     "kind": "write"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "agent",
+     "t": 4,
+     "path": "a.ts",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 0,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I need to change \"v1\" to \"v2\" in the file a.ts, but I see that the file has already been updated by another editor to include \"ext\" on a new line. I'll update my change to reflect this new state while still accomplishing the task of changing v1 to v2.\n\nLet me first check the current content of the file:",
+      "tool_calls": [
+       {
+        "id": "call_ssxf5los",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/opencode-31776_worktree_agent/a.ts\",\"command\":\"view\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 11.95,
+     "input_tokens": 1397,
+     "output_tokens": 121
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "Now I'll change \"v1\" to \"v2\" in the file while keeping the \"ext\" line:",
+      "tool_calls": [
+       {
+        "id": "call_9zoienqu",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"path\":\"/workspace/opencode-31776_worktree_agent/a.ts\",\"command\":\"str_replace\",\"old_str\":\"v1\\next\",\"new_str\":\"v2\\next\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 9.169,
+     "input_tokens": 1572,
+     "output_tokens": 96
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've successfully changed \"v1\" to \"v2\" in the a.ts file while preserving the existing \"ext\" line. The file now shows:\n\n1: v2\n2: ext\n\nThis accomplishes the task assigned by the manager of changing v1 to v2 in a.ts, while maintaining the current state of the file as modified by other engineers."
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 7.22,
+     "input_tokens": 1740,
+     "output_tokens": 76
+    }
+   ],
+   "tokens": {
+    "input": 4709,
+    "output": 293,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4709,
+     "output": 293,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 28.339
+  }
+ ]
+}

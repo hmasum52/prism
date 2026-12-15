@@ -1,0 +1,7 @@
+archive
+AGENTS.md
+.env
+.venv
+__pycache__
+*cache*
+demo/runs/

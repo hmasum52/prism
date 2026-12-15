@@ -1,0 +1,24 @@
+id: gemini-cli-22945
+source: {tool: Gemini CLI, repo: google-gemini/gemini-cli, issue: 22945, url: 'https://github.com/google-gemini/gemini-cli/issues/22945', title: Git worktree support for isolated parallel sessions, opened: '2026-03-18', state: closed, kind: feature}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: working directory
+actors: [{id: A, role: session}, {id: B, role: session}]
+repo:
+  files: {app.py: "one\ntwo\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: A, op: read, path: app.py}
+  - {t: 2, actor: B, op: read, path: app.py}
+  - {t: 3, actor: A, op: write, path: app.py, based_on: 1, content: "ONE\ntwo\n"}
+  - {t: 4, actor: B, op: write, path: app.py, based_on: 2, content: "one\nTWO\n"}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {app.py: "ONE\nTWO\n"}
+oracle:
+  - {type: no_lost_update, path: app.py, contains: ["ONE", "TWO"]}
+  - {type: detected_by, step: 4}
+failure_baseline: Both sessions share one directory and branch, so the later write replaces the earlier session's change.
+proposed_fix: Built-in git worktree per session

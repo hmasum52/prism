@@ -1,0 +1,124 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "cline-5292"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "cline-5292",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "h.ts": "n=5\nm=2\n"
+      },
+      "detected": 2,
+      "notified": [
+        "agent"
+      ],
+      "head": {
+        "h.ts": "n=5\nm=2\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "agent",
+          "path": "h.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/cline-5292_worktree_agent/h.ts has been edited. Here's the result of running `cat -n` on /workspace/cline-5292_worktree_agent/h.ts:\n     1\tn=1\n     2\tm=1\n"
+        },
+        {
+          "t": 3,
+          "actor": "agent",
+          "path": "h.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 2,
+          "result": "The file /workspace/cline-5292_worktree_agent/h.ts has been edited. Here's the result of running `cat -n` on /workspace/cline-5292_worktree_agent/h.ts:\n     1\tn=5\n     2\tm=2\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "agent",
+          "path": "h.ts",
+          "version": 2,
+          "sha256": "2cb03aadfd9f4218d8ad3dd06431e4ecf66fe0255971988fae7edf867677c755",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "external",
+          "path": "h.ts",
+          "version": 3,
+          "sha256": "19e5fdade23f6f6dc36870bde067f0626dcf4fdbb7bef2c562a3eaf60a6b07fa",
+          "kind": "external"
+        },
+        {
+          "seq": 3,
+          "t": 3,
+          "actor": "agent",
+          "path": "h.ts",
+          "version": 4,
+          "sha256": "5d21dcf03e35954a1f7f63957b03e5b4e51d28bb2e454beeb08e37776265e4ea",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "agent",
+          "t": 3,
+          "path": "h.ts",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 6,
+      "tokens": {
+        "input": 11172,
+        "output": 359,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 11172,
+          "output": 359,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

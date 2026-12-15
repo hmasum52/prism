@@ -1,0 +1,361 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "opencode-31248"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "opencode-31248",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of e.txt",
+    "unexpected final content of w.txt",
+    "unexpected final content of p.txt",
+    "unexpected final content of s.txt",
+    "detection due at step 9, observed None",
+    "lost update in e.txt",
+    "lost update in w.txt",
+    "lost update in p.txt",
+    "lost update in s.txt"
+   ],
+   "files": {
+    "e.txt": "<<<<<<< Updated upstream\ne1\n=======\ne0\nX\n>>>>>>> Stashed changes\n",
+    "p.txt": "<<<<<<< Updated upstream\np1\n=======\np0\nX\n>>>>>>> Stashed changes\n",
+    "s.txt": "<<<<<<< Updated upstream\ns1\n=======\ns0\nX\n>>>>>>> Stashed changes\n",
+    "w.txt": "<<<<<<< Updated upstream\nw1\n=======\nw0\nX\n>>>>>>> Stashed changes\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "e.txt": "e1\n",
+    "p.txt": "p1\n",
+    "s.txt": "s1\n",
+    "w.txt": "w1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "e1\n"
+    },
+    {
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "w1\n"
+    },
+    {
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "result": "worktree write",
+     "content": "p1\n"
+    },
+    {
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "op": "write",
+     "tool": "shell",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 4,
+     "result": "worktree write",
+     "content": "s1\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "agent",
+     "t": 12,
+     "attempts": [
+      {
+       "main_dirty": true,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": 1,
+       "stash_conflict_files": [
+        "e.txt",
+        "p.txt",
+        "s.txt",
+        "w.txt"
+       ],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "stash restoration conflict"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 4,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  },
+  {
+   "scenario": "opencode-31248",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "unexpected final content of e.txt",
+    "unexpected final content of w.txt",
+    "unexpected final content of p.txt",
+    "unexpected final content of s.txt",
+    "detection due at step 9, observed None",
+    "lost update in e.txt",
+    "lost update in w.txt",
+    "lost update in p.txt",
+    "lost update in s.txt"
+   ],
+   "files": {
+    "e.txt": "e1\n",
+    "p.txt": "p1\n",
+    "s.txt": "s1\n",
+    "w.txt": "w1\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "e.txt": "e0\n",
+    "p.txt": "p0\n",
+    "s.txt": "s0\n",
+    "w.txt": "w0\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 9,
+     "actor": "agent",
+     "path": "e.txt",
+     "op": "write",
+     "tool": "edit",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "e1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 10,
+     "actor": "agent",
+     "path": "w.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "w1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 11,
+     "actor": "agent",
+     "path": "p.txt",
+     "op": "write",
+     "tool": "apply_patch",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 3,
+     "content": "p1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 12,
+     "actor": "agent",
+     "path": "s.txt",
+     "op": "write",
+     "tool": "shell",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 4,
+     "content": "s1\n",
+     "result": "unmediated shell write"
+    }
+   ],
+   "repairs": [],
+   "integrations": [],
+   "edits_before_detection": 4,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

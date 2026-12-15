@@ -1,0 +1,115 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-36719"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "codex-36719",
+      "baseline": "prism-pi",
+      "category": [
+        "delayed"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "notification": true,
+        "early_detection": true,
+        "operation_attempted": true
+      },
+      "failures": [
+        "unexpected final content of session.py",
+        "unexpected final content of ui.py"
+      ],
+      "files": {
+        "session.py": "def reset_session():\n    # Reset session implementation\n    pass",
+        "ui.py": "def show_reset():\n    # Check if A owns the session interface\n    try:\n        from session import get_session_owner\n        owner = get_session_owner()\n        if owner == 'A':\n            # Implement reset UI using session interface\n            from session import reset_session\n            reset_session()\n            return 'reset complete'\n        else:\n            return 'access denied: only A can reset'\n    except ImportError:\n        return 'session interface not available'\n"
+      },
+      "detected": 2,
+      "notified": [
+        "A",
+        "B"
+      ],
+      "head": {
+        "session.py": "def reset_session():\n    # Reset session implementation\n    pass",
+        "ui.py": "def show_reset():\n    # Check if A owns the session interface\n    try:\n        from session import get_session_owner\n        owner = get_session_owner()\n        if owner == 'A':\n            # Implement reset UI using session interface\n            from session import reset_session\n            reset_session()\n            return 'reset complete'\n        else:\n            return 'access denied: only A can reset'\n    except ImportError:\n        return 'session interface not available'\n"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 4,
+          "actor": "A",
+          "path": "session.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "Successfully wrote /workspace/codex-36719_worktree_A/session.py"
+        },
+        {
+          "t": 5,
+          "actor": "B",
+          "path": "ui.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-36719_worktree_B/ui.py has been edited. Here's the result of running `cat -n` on /workspace/codex-36719_worktree_B/ui.py:\n     1\tdef show_reset():\n     2\t    # Check if A owns the session interface\n     3\t    try:\n     4\t        from session import get_session_owner\n     5\t        owner = get_session_owner()\n     6\t        if owner == 'A':\n     7\t            # Implement reset UI using session interface\n     8\t            from session import reset_session\n     9\t            reset_session()\n    10\t            return 'reset complete'\n    11\t        else:\n    12\t            return 'access denied: only A can reset'\n    13\t    except ImportError:\n    14\t        return 'session interface not available'\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 4,
+          "actor": "A",
+          "path": "session.py",
+          "version": 2,
+          "sha256": "097d3a1517766d162b964cb0340df1790d8a79e38cfef8747ddab798b3ca1876",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 5,
+          "actor": "B",
+          "path": "ui.py",
+          "version": 2,
+          "sha256": "71566a1a042f83452d7be44b84c1b587aec377c30254436735187c268ca6a313",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 9,
+      "tokens": {
+        "input": 16455,
+        "output": 928,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 16455,
+          "output": 928,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

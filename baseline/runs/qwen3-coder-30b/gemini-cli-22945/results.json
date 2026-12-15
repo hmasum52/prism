@@ -1,0 +1,403 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "gemini-cli-22945"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "baseline/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "caid": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "0/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4583,
+    "output": 391,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4583,
+     "output": 391,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 8.25
+  },
+  "storm": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "1/1",
+   "delayed": "0/0",
+   "stale": "1/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "1/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1",
+    "repair_completed": "1/1"
+   },
+   "tokens": {
+    "input": 4031,
+    "output": 191,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4031,
+     "output": 191,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 4.494
+  }
+ },
+ "rows": [
+  {
+   "scenario": "gemini-cli-22945",
+   "baseline": "caid",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": false,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [
+    "unexpected final content of app.py",
+    "lost update in app.py"
+   ],
+   "files": {
+    "app.py": "one\nTWO\n"
+   },
+   "detected": 4,
+   "notified": [
+    "B"
+   ],
+   "head": {
+    "app.py": "one\nTWO\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "A",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "result": "worktree write",
+     "content": "ONE\ntwo\n"
+    },
+    {
+     "t": 4,
+     "actor": "B",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "result": "worktree write",
+     "content": "one\nTWO\n"
+    }
+   ],
+   "integrations": [
+    {
+     "actor": "A",
+     "t": 3,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge"
+    },
+    {
+     "actor": "B",
+     "t": 4,
+     "attempts": [
+      {
+       "main_dirty": false,
+       "merge_exit": 1,
+       "conflict_files": [
+        "app.py"
+       ],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": true
+      },
+      {
+       "main_dirty": false,
+       "merge_exit": 0,
+       "conflict_files": [],
+       "stash_pop_exit": null,
+       "stash_conflict_files": [],
+       "actor_notified": false
+      }
+     ],
+     "outcome": "clean merge after the conflict round"
+    }
+   ],
+   "repairs": [
+    {
+     "t": 4,
+     "actor": "B",
+     "resolved": true
+    }
+   ],
+   "edits_before_detection": 2,
+   "llm_calls": 3,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I'll help you resolve the merge conflict in app.py. Let me first check the current state of the file to see the conflict markers.",
+      "tool_calls": [
+       {
+        "id": "call_67yb5hsq",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"view\",\"path\":\"/workspace/gemini-cli-22945_worktree_B/app.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.117,
+     "input_tokens": 1316,
+     "output_tokens": 74
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I can see the conflict markers in the app.py file. I need to resolve this by keeping the correct content from both sides. Based on the original instruction, the second line should be \"TWO\" (as requested by the manager), but I also need to consider what was in the main branch.\n\nLooking at the conflict:\n- HEAD (my changes): line 2 is \"TWO\"\n- main: line 6 is \"two\"\n\nSince the manager specifically instructed to change the second line from \"two\" to \"TWO\", and this is a deliberate change, I'll keep that modification. However, I also need to make sure I'm not losing any important content from main.\n\nLet me resolve this conflict by keeping the intended changes while maintaining proper structure:",
+      "tool_calls": [
+       {
+        "id": "call_5c8mqgk6",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"new_str\":\"one\\nTWO\",\"old_str\":\"\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c\\u003c HEAD\\none\\nTWO\\n=======\\nONE\\ntwo\\n\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e\\u003e main\",\"path\":\"/workspace/gemini-cli-22945_worktree_B/app.py\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 4.355,
+     "input_tokens": 1475,
+     "output_tokens": 240
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "The merge conflict in app.py has been resolved. I've kept the intended change where the second line is \"TWO\" as requested by the manager, which matches the original requirement to change from \"two\" to \"TWO\". The file now contains:\n\n1. one\n2. TWO\n\nThis resolves the merge conflict while maintaining the specific change requested by the manager.<tool_call>"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.778,
+     "input_tokens": 1792,
+     "output_tokens": 77
+    }
+   ],
+   "tokens": {
+    "input": 4583,
+    "output": 391,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4583,
+     "output": 391,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 3,
+   "failed_calls": 0,
+   "live_model_seconds": 8.25
+  },
+  {
+   "scenario": "gemini-cli-22945",
+   "baseline": "storm",
+   "category": [
+    "stale"
+   ],
+   "pass": true,
+   "status": "pass",
+   "criteria": {
+    "preservation": true,
+    "detection": true,
+    "operation_attempted": true,
+    "repair_completed": true
+   },
+   "failures": [],
+   "files": {
+    "app.py": "ONE\nTWO\n"
+   },
+   "detected": 4,
+   "notified": [
+    "B"
+   ],
+   "head": {
+    "app.py": "one\ntwo\n"
+   },
+   "conflicts": 1,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 3,
+     "actor": "A",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 1,
+     "content": "ONE\ntwo\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 4,
+     "actor": "B",
+     "path": "app.py",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": 2,
+     "content": "one\nTWO\n",
+     "expected_version": 1,
+     "result": "rejected"
+    }
+   ],
+   "repairs": [
+    {
+     "actor": "B",
+     "t": 4,
+     "path": "app.py",
+     "resolved": true
+    }
+   ],
+   "integrations": [],
+   "edits_before_detection": 1,
+   "llm_calls": 2,
+   "calls": [
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I see that another agent has already modified the first line of the file from \"one\" to \"ONE\". Now I need to change the second line from \"two\" to \"TWO\" as instructed. Let me make this change.",
+      "tool_calls": [
+       {
+        "id": "call_u7lare65",
+        "type": "function",
+        "function": {
+         "name": "file_editor",
+         "arguments": "{\"command\":\"str_replace\",\"path\":\"/workspace/gemini-cli-22945/app.py\",\"old_str\":\"ONE\\ntwo\",\"new_str\":\"ONE\\nTWO\"}"
+        }
+       }
+      ]
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 2.78,
+     "input_tokens": 1921,
+     "output_tokens": 118
+    },
+    {
+     "response": {
+      "role": "assistant",
+      "content": "I've completed the task as requested. The second line of app.py has been changed from \"two\" to \"TWO\". \n\nThe file now shows:\n1: ONE\n2: TWO\n\nThis matches exactly what was requested in the task - changing the second line from \"two\" to \"TWO\". No other changes were made to the file.\n"
+     },
+     "phase": "repair",
+     "cache_hit": false,
+     "live_latency_s": 1.714,
+     "input_tokens": 2110,
+     "output_tokens": 73
+    }
+   ],
+   "tokens": {
+    "input": 4031,
+    "output": 191,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 4031,
+     "output": 191,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 2,
+   "failed_calls": 0,
+   "live_model_seconds": 4.494
+  }
+ ]
+}

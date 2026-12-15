@@ -1,0 +1,104 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-55884"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "codex-55884",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "unexpected final content of View.swift",
+        "workspace differs for View.swift"
+      ],
+      "files": {
+        "View.swift": "let v = 1\n"
+      },
+      "detected": 2,
+      "notified": [
+        "host"
+      ],
+      "head": {
+        "View.swift": "let v = 1\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "host",
+          "path": "View.swift",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-55884_worktree_host/View.swift has been edited. Here's the result of running `cat -n` on /workspace/codex-55884_worktree_host/View.swift:\n     1\tlet v = 1\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "external",
+          "path": "View.swift",
+          "version": 2,
+          "sha256": "2b149d8acfd3092d20d6b57c6de146c1d77f2cd7319c26d6632ced969d9e6cc7",
+          "kind": "external"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "host",
+          "path": "View.swift",
+          "version": 3,
+          "sha256": "376ce7e61f63e2c7f578379b561ae555c2a20f088c3c25fb913ee8bae555de75",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "host",
+          "t": 3,
+          "path": "View.swift",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 4,
+      "tokens": {
+        "input": 7201,
+        "output": 308,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 7201,
+          "output": 308,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

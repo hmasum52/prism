@@ -1,0 +1,14 @@
+{
+  "scenario": "config.py concurrent edits",
+  "mode": "live",
+  "status": "pass",
+  "duration_s": 9.866,
+  "model_calls": {
+    "A": 4,
+    "B": 6
+  },
+  "files": {
+    "config.py": "DEBUG=1\nPORT=8080\n"
+  },
+  "trace": "trace.jsonl"
+}

@@ -1,0 +1,23 @@
+id: claude-code-94794
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 94794, url: 'https://github.com/anthropics/claude-code/issues/94794', title: '[BUG] external file changes are not notified to the agent before an Edit tool call when the file was only Read (not previously Edited) — no "modified since read" guard, no change notification', opened: '2026-09-16', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: agent-user
+shared_resource: source file
+actors: [{id: agent, role: agent}, {id: user, role: user}]
+repo:
+  files: {app.py: "x=1\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: agent, op: read, path: app.py, note: file is only read, never edited by the agent before}
+  - {t: 2, actor: user, op: external_edit, path: app.py, content: "x=2\n"}
+  - {t: 3, actor: agent, op: write, path: app.py, based_on: 1, content: "x=1\ny=3\n"}
+expected:
+  must_detect: true
+  detect_by_step: 3
+  final_files: {app.py: "x=2\ny=3\n"}
+oracle:
+  - {type: no_lost_update, path: app.py, contains: ["x=2", "y=3"]}
+  - {type: detected_by, step: 3}
+failure_baseline: Freshness tracking is armed only by Edit or Write, so the edit proceeds on stale content and removes the user's change.
+proposed_fix: A Read should establish and refresh the freshness baseline

@@ -1,0 +1,24 @@
+id: claude-code-90943
+source: {tool: Claude Code, repo: anthropics/claude-code, issue: 90943, url: 'https://github.com/anthropics/claude-code/issues/90943', title: '[BUG] Concurrent sessions in one working tree: a stale git index silently deletes and reverts another session''s committed work', opened: '2026-08-31', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: working tree + git index
+actors: [{id: A, role: session}, {id: B, role: session}]
+repo:
+  files: {a.txt: "A0\n", b.txt: "B0\n"}
+  git: {branch: main, worktrees: false, index: per-session}
+steps:
+  - {t: 1, actor: A, op: write, path: a.txt, content: "A1\n"}
+  - {t: 2, actor: B, op: write, path: b.txt, content: "B1\n"}
+  - {t: 3, actor: B, op: commit, paths: [b.txt], message: B work}
+  - {t: 4, actor: A, op: commit, paths: [a.txt], message: A work, note: A's index was built before B's commit}
+expected:
+  must_detect: true
+  detect_by_step: 4
+  final_files: {a.txt: "A1\n", b.txt: "B1\n"}
+oracle:
+  - {type: file_equals, ref: HEAD, path: b.txt, content: "B1\n"}
+  - {type: file_equals, ref: HEAD, path: a.txt, content: "A1\n"}
+failure_baseline: A's commit is built from a stale index and reverts B's committed change to b.txt.
+proposed_fix: 'Reporter notes per-session GIT_INDEX_FILE workaround is unsafe (see thread)'

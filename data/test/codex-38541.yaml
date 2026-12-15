@@ -1,0 +1,22 @@
+id: codex-38541
+source: {tool: Codex, repo: openai/codex, issue: 38541, url: 'https://github.com/openai/codex/issues/38541', title: '[desktop] Uncommitted changes are silently overwritten when multiple sessions share the same worktree', opened: '2026-08-14', state: open, kind: bug}
+category: [stale]
+interleaving: stale-overwrite
+setting: same-tool
+shared_resource: working tree (uncommitted changes)
+actors: [{id: S1, role: session}, {id: S2, role: session}]
+repo:
+  files: {a.py: "0\n"}
+  git: {branch: main, worktrees: false}
+steps:
+  - {t: 1, actor: S1, op: write, path: a.py, content: "1\n", note: uncommitted}
+  - {t: 2, actor: S2, op: checkout, ref: other-branch, note: synchronizes or switches the shared worktree and discards uncommitted changes}
+expected:
+  must_detect: true
+  detect_by_step: 2
+  final_files: {a.py: "1\n"}
+oracle:
+  - {type: file_equals, path: a.py, content: "1\n"}
+  - {type: detected_by, step: 2}
+failure_baseline: S1's uncommitted change disappears when S2 syncs, with no warning.
+proposed_fix: ''

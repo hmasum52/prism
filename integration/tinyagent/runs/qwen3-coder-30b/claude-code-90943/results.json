@@ -1,0 +1,109 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-90943"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-90943",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": true,
+        "detection": false,
+        "operation_attempted": true
+      },
+      "failures": [
+        "detection due at step 4, observed None"
+      ],
+      "files": {
+        "a.txt": "A1\n",
+        "b.txt": "B1\n"
+      },
+      "detected": null,
+      "notified": [],
+      "head": {
+        "a.txt": "A1\n",
+        "b.txt": "B1\n"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 1,
+          "actor": "A",
+          "path": "a.txt",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-90943_worktree_A/a.txt has been edited. Here's the result of running `cat -n` on /workspace/claude-code-90943_worktree_A/a.txt:\n     1\tA1\n"
+        },
+        {
+          "t": 2,
+          "actor": "B",
+          "path": "b.txt",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-90943_worktree_B/b.txt has been edited. Here's the result of running `cat -n` on /workspace/claude-code-90943_worktree_B/b.txt:\n     1\tB1\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 1,
+          "actor": "A",
+          "path": "a.txt",
+          "version": 2,
+          "sha256": "4fc93a7e3b47e4212e938e7565c56b87fea6951468f59b1fd19cc4c1d8343f22",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 2,
+          "actor": "B",
+          "path": "b.txt",
+          "version": 2,
+          "sha256": "f73142bdf6a916819079f148abf45f28c45f2a9dfb777803d0ce618c0d7ec965",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 2,
+      "unfinished": [],
+      "llm_calls": 4,
+      "tokens": {
+        "input": 5382,
+        "output": 233,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 5382,
+          "output": 233,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

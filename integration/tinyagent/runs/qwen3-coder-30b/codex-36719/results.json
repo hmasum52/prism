@@ -1,0 +1,115 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "codex-36719"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "codex-36719",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "delayed"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "notification": true,
+        "early_detection": true,
+        "operation_attempted": true
+      },
+      "failures": [
+        "unexpected final content of session.py",
+        "unexpected final content of ui.py"
+      ],
+      "files": {
+        "session.py": "def reset_session():\n    \"\"\"\n    Reset the current session to its initial state.\n    \n    Returns:\n        bool: True if session was successfully reset, False otherwise\n    \"\"\"\n    # Implementation would go here\n    # For now, returning True as a placeholder\n    return True\n",
+        "ui.py": "def show_reset():\n    from session import get_session_owner\n    owner = get_session_owner()\n    if owner == 'A':\n        return 'reset_ui'\n    else:\n        return 'unavailable'\n"
+      },
+      "detected": 2,
+      "notified": [
+        "A",
+        "B"
+      ],
+      "head": {
+        "session.py": "def reset_session():\n    \"\"\"\n    Reset the current session to its initial state.\n    \n    Returns:\n        bool: True if session was successfully reset, False otherwise\n    \"\"\"\n    # Implementation would go here\n    # For now, returning True as a placeholder\n    return True\n",
+        "ui.py": "def show_reset():\n    from session import get_session_owner\n    owner = get_session_owner()\n    if owner == 'A':\n        return 'reset_ui'\n    else:\n        return 'unavailable'\n"
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 4,
+          "actor": "A",
+          "path": "session.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-36719_worktree_A/session.py has been edited. Here's the result of running `cat -n` on /workspace/codex-36719_worktree_A/session.py:\n     1\tdef reset_session():\n     2\t    \"\"\"\n     3\t    Reset the current session to its initial state.\n     4\t    \n     5\t    Returns:\n     6\t        bool: True if session was successfully reset, False otherwise\n     7\t    \"\"\"\n     8\t    # Implementation would go here\n     9\t    # For now, returning True as a placeholder\n    10\t    return True\n"
+        },
+        {
+          "t": 5,
+          "actor": "B",
+          "path": "ui.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/codex-36719_worktree_B/ui.py has been edited. Here's the result of running `cat -n` on /workspace/codex-36719_worktree_B/ui.py:\n     1\tdef show_reset():\n     2\t    from session import get_session_owner\n     3\t    owner = get_session_owner()\n     4\t    if owner == 'A':\n     5\t        return 'reset_ui'\n     6\t    else:\n     7\t        return 'unavailable'\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 4,
+          "actor": "A",
+          "path": "session.py",
+          "version": 2,
+          "sha256": "04e0dbddce415ee6801d265b1bfdb768c4a5905e39df153f543dbaa120ecbcd8",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 5,
+          "actor": "B",
+          "path": "ui.py",
+          "version": 2,
+          "sha256": "8500fcf3ad93a019a26b5ffbd119e5327c2602d6e9af1db42bc7954c568edec6",
+          "kind": "write"
+        }
+      ],
+      "repairs": [],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 4,
+      "tokens": {
+        "input": 5863,
+        "output": 512,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 5863,
+          "output": 512,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Natural-language task per LLM step, keyed by scenario id then step t.
+# Each task states only the actor's own intent, taken from the scripted content versus the view it was based on.
+claude-code-104352: {2: "Set DEBUG to 1 in config.py.", 3: "Set PORT to 8080 in config.py."}
+claude-code-43138: {3: "Add the line c=3 to the end of i18n.js.", 4: "Add the line d=4 to the end of i18n.js."}
+claude-code-79354: {3: "Set x to 2 in gen.cfg.", 4: "Regenerate gen.cfg so that x is 0."}
+claude-code-90943: {1: "Change the content of a.txt to A1.", 2: "Change the content of b.txt to B1."}
+claude-code-94794: {3: "Add the line y=3 to the end of app.py."}
+claude-code-97795: {1: "Change the first line of lib.py from a to A.", 2: "Change the second line of lib.py from b to B."}
+cline-5292: {1: "Add the line m=1 to the end of h.ts.", 3: "Change the value of m to 2 in h.ts."}
+cline-7166: {1: "Replace x=1 with x=2 in g.ts.", 2: "Replace x=1 with x=2 in g.ts."}
+codex-13554: {1: "Add a function fa that returns 1 at the end of util.py.", 2: "Add a function fb that returns 2 at the end of util.py."}
+codex-36719: {4: "Implement the reset session interface.", 5: "Implement the reset UI using the session interface if A owns it."}
+codex-37226: {4: "Change the second line of svc.py from l2 to F2.", 5: "Change the third line of svc.py from l3 to S3.", 6: "Change the first line of svc.py from l1 to M1."}
+codex-38541: {1: "Change the content of a.py from 0 to 1 and leave the change uncommitted."}
+codex-55884: {3: "Rewrite View.swift with the contents you have cached, which is let v = 1."}
+codex-5807: {3: "Add the line int g; to the end of main.c."}
+gemini-cli-22945: {3: "Change the first line of app.py from one to ONE.", 4: "Change the second line of app.py from two to TWO."}
+gemini-cli-26643: {3: "Replace x=1 with x=2 in f.py.", 4: "Replace x=1 with x=2 in f.py."}
+gemini-cli-29078: {3: "Change the first line of m.ts from a to A.", 4: "Change the second line of m.ts from b to B."}
+opencode-30765: {3: "Set TIMEOUT to 60 in app.py."}
+opencode-31248: {9: "Change e0 to e1 in e.txt.", 10: "Change w0 to w1 in w.txt.", 11: "Change p0 to p1 in p.txt.", 12: "Change s0 to s1 in s.txt."}
+opencode-31776: {4: "Change v1 to v2 in a.ts."}
+opencode-54026: {1: "Change the content of a.py to a1.", 2: "Change the content of b.py to b1.", 3: "Create test_b.py containing the line assert True.", 4: "Change the content of a.py to a2."}
+opencode-60509: {2: "Replace the whole content of c.ts with W.", 3: "Change base to base-edited in c.ts."}
+pi-2327: {3: "Raise TIMEOUT in app.py from 30 to 60.", 4: "Change PORT in app.py from 8000 to 8080."}
+pi-9389: {3: "Add the line l1 to link/new.txt.", 4: "Add the line l2 to real/new.txt."}

@@ -1,0 +1,159 @@
+{
+ "run": {
+  "protocol": "scripted scenario replay",
+  "model": "qwen3-coder:30b",
+  "temperature": 0,
+  "seed": 1234,
+  "scenarios": [
+   "claude-code-90943"
+  ],
+  "rerun_scenarios": [
+   "codex-36719"
+  ],
+  "source": "prism/runs/qwen3-coder-30b/history/full-force"
+ },
+ "summary": {
+  "prism": {
+   "scenarios": 1,
+   "errors": 0,
+   "overall": "0/1",
+   "delayed": "0/0",
+   "stale": "0/1",
+   "merge": "0/0",
+   "criteria": {
+    "detection": "0/1",
+    "operation_attempted": "1/1",
+    "preservation": "1/1"
+   },
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ },
+ "rows": [
+  {
+   "scenario": "claude-code-90943",
+   "baseline": "prism",
+   "category": [
+    "stale"
+   ],
+   "pass": false,
+   "status": "fail",
+   "criteria": {
+    "preservation": true,
+    "detection": false,
+    "operation_attempted": true
+   },
+   "failures": [
+    "detection due at step 4, observed None"
+   ],
+   "files": {
+    "a.txt": "A1\n",
+    "b.txt": "B1\n"
+   },
+   "detected": null,
+   "notified": [],
+   "head": {
+    "a.txt": "A1\n",
+    "b.txt": "B1\n"
+   },
+   "conflicts": 0,
+   "duplicates": 0,
+   "operations": [
+    {
+     "t": 1,
+     "actor": "A",
+     "path": "a.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "A1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    },
+    {
+     "t": 2,
+     "actor": "B",
+     "path": "b.txt",
+     "op": "write",
+     "tool": "write",
+     "requested": true,
+     "dispatched": true,
+     "completed": true,
+     "suppressed": false,
+     "based_on": null,
+     "content": "B1\n",
+     "expected_version": 1,
+     "result": "accepted"
+    }
+   ],
+   "integrations": [
+    {
+     "seq": 1,
+     "t": 1,
+     "actor": "A",
+     "path": "a.txt",
+     "version": 2,
+     "sha256": "4fc93a7e3b47e4212e938e7565c56b87fea6951468f59b1fd19cc4c1d8343f22",
+     "kind": "write"
+    },
+    {
+     "seq": 2,
+     "t": 2,
+     "actor": "B",
+     "path": "b.txt",
+     "version": 2,
+     "sha256": "f73142bdf6a916819079f148abf45f28c45f2a9dfb777803d0ce618c0d7ec965",
+     "kind": "write"
+    }
+   ],
+   "repairs": [],
+   "edits_before_detection": 2,
+   "llm_calls": 0,
+   "calls": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "unknown_calls": 0
+   },
+   "phase_tokens": {
+    "initial": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    },
+    "repair": {
+     "input": 0,
+     "output": 0,
+     "unknown_calls": 0
+    }
+   },
+   "cache_hits": 0,
+   "live_calls": 0,
+   "failed_calls": 0,
+   "live_model_seconds": null
+  }
+ ]
+}

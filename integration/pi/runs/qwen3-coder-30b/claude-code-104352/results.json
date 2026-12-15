@@ -1,0 +1,116 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-104352"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-104352",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "notification": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "config.py": "DEBUG=1\nPORT=8080\n"
+      },
+      "detected": 2,
+      "notified": [
+        "A"
+      ],
+      "head": {
+        "config.py": "DEBUG=1\nPORT=8080\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 2,
+          "actor": "B",
+          "path": "config.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-104352_worktree_B/config.py has been edited. Here's the result of running `cat -n` on /workspace/claude-code-104352_worktree_B/config.py:\n     1\tDEBUG=1\n     2\tPORT=80\n"
+        },
+        {
+          "t": 3,
+          "actor": "A",
+          "path": "config.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-104352_worktree_A/config.py has been edited. Here's the result of running `cat -n` on /workspace/claude-code-104352_worktree_A/config.py:\n     1\tDEBUG=1\n     2\tPORT=8080\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "B",
+          "path": "config.py",
+          "version": 2,
+          "sha256": "52f7ade183a4c078cf87efe3830b74ab4a1bbf6f968ee2a721c2255b4c6c1091",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "A",
+          "path": "config.py",
+          "version": 3,
+          "sha256": "a9457b28560d7b74b48fe852d6a0e789ea631bafdab0c4b963b1ad976299fb05",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "A",
+          "t": 3,
+          "path": "config.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 8099,
+        "output": 292,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 8099,
+          "output": 292,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

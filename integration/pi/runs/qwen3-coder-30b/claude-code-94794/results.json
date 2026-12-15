@@ -1,0 +1,101 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-94794"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-94794",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "app.py": "x=2\ny=3"
+      },
+      "detected": 2,
+      "notified": [
+        "agent"
+      ],
+      "head": {
+        "app.py": "x=2\ny=3"
+      },
+      "conflicts": 2,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "agent",
+          "path": "app.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "Successfully wrote /workspace/claude-code-94794_worktree_agent/app.py"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "external",
+          "path": "app.py",
+          "version": 2,
+          "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+          "kind": "external"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "agent",
+          "path": "app.py",
+          "version": 3,
+          "sha256": "906a5b86c3a7674f7d7bdc2a8c95bcbc5a452ecd7579c8b4039cde629cab588e",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "agent",
+          "t": 3,
+          "path": "app.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 5,
+      "tokens": {
+        "input": 9388,
+        "output": 365,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 9388,
+          "output": 365,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

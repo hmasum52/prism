@@ -1,0 +1,101 @@
+{
+  "run": {
+    "protocol": "TinyAgent on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "claude-code-94794"
+    ],
+    "agent_runtime": "illustrated-agents 0.1.1"
+  },
+  "rows": [
+    {
+      "scenario": "claude-code-94794",
+      "baseline": "prism-tinyagent",
+      "category": [
+        "stale"
+      ],
+      "status": "pass",
+      "pass": true,
+      "criteria": {
+        "preservation": true,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [],
+      "files": {
+        "app.py": "x=2\ny=3\n"
+      },
+      "detected": 2,
+      "notified": [
+        "agent"
+      ],
+      "head": {
+        "app.py": "x=2\ny=3\n"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 3,
+          "actor": "agent",
+          "path": "app.py",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/claude-code-94794_worktree_agent/app.py has been edited. Here's the result of running `cat -n` on /workspace/claude-code-94794_worktree_agent/app.py:\n     1\tx=2\n     2\ty=3\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "external",
+          "path": "app.py",
+          "version": 2,
+          "sha256": "7b519d327803fabd4c74e1b993360e8d48b414771a12d0a868d6edf7cfec50bb",
+          "kind": "external"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "agent",
+          "path": "app.py",
+          "version": 3,
+          "sha256": "d8f4006fd7b25dd64991ef896b5cfd2a1eb09bfd9ca2f46db1e39e7e24e55506",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "agent",
+          "t": 3,
+          "path": "app.py",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 0,
+      "unfinished": [],
+      "llm_calls": 3,
+      "tokens": {
+        "input": 4778,
+        "output": 194,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 4778,
+          "output": 194,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}

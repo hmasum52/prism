@@ -1,0 +1,118 @@
+{
+  "run": {
+    "protocol": "pi on a scripted timeline",
+    "model": "qwen3-coder:30b",
+    "temperature": 0,
+    "seed": null,
+    "scenarios": [
+      "opencode-60509"
+    ],
+    "agent_runtime": "pi 1.7.0"
+  },
+  "rows": [
+    {
+      "scenario": "opencode-60509",
+      "baseline": "prism-pi",
+      "category": [
+        "stale"
+      ],
+      "status": "fail",
+      "pass": false,
+      "criteria": {
+        "preservation": false,
+        "detection": true,
+        "operation_attempted": true,
+        "repair_completed": true
+      },
+      "failures": [
+        "unexpected final content of c.ts",
+        "lost update in c.ts"
+      ],
+      "files": {
+        "c.ts": "base-edited"
+      },
+      "detected": 2,
+      "notified": [
+        "edit_call"
+      ],
+      "head": {
+        "c.ts": "base-edited"
+      },
+      "conflicts": 1,
+      "duplicates": 0,
+      "operations": [
+        {
+          "t": 2,
+          "actor": "write_call",
+          "path": "c.ts",
+          "op": "write",
+          "tool": "write",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": null,
+          "expected_version": 1,
+          "result": "Successfully wrote /workspace/opencode-60509_worktree_write_call/c.ts"
+        },
+        {
+          "t": 3,
+          "actor": "edit_call",
+          "path": "c.ts",
+          "op": "write",
+          "tool": "edit",
+          "requested": true,
+          "dispatched": true,
+          "completed": true,
+          "suppressed": false,
+          "based_on": 1,
+          "expected_version": 1,
+          "result": "The file /workspace/opencode-60509_worktree_edit_call/c.ts has been edited. Here's the result of running `cat -n` on /workspace/opencode-60509_worktree_edit_call/c.ts:\n     1\tbase-edited\n"
+        }
+      ],
+      "integrations": [
+        {
+          "seq": 1,
+          "t": 2,
+          "actor": "write_call",
+          "path": "c.ts",
+          "version": 2,
+          "sha256": "fcb5f40df9be6bae66c1d77a6c15968866a9e6cbd7314ca432b019d17392f6f4",
+          "kind": "write"
+        },
+        {
+          "seq": 2,
+          "t": 3,
+          "actor": "edit_call",
+          "path": "c.ts",
+          "version": 3,
+          "sha256": "1db1257fc43c823ef655922ae5bdcb0f314a115542b36e5b71485fc6ce84e2eb",
+          "kind": "write"
+        }
+      ],
+      "repairs": [
+        {
+          "actor": "edit_call",
+          "t": 3,
+          "path": "c.ts",
+          "resolved": true
+        }
+      ],
+      "edits_before_detection": 1,
+      "unfinished": [],
+      "llm_calls": 6,
+      "tokens": {
+        "input": 9805,
+        "output": 345,
+        "unknown_calls": 0
+      },
+      "phase_tokens": {
+        "scheduled edits": {
+          "input": 9805,
+          "output": 345,
+          "unknown_calls": 0
+        }
+      }
+    }
+  ]
+}
